@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apostila - Engenharia Mecanica | Petrobras / Transpetro</title>
+<style>
+  :root {
+    --bg: #f5f6f8; --card: #fff; --texto: #1c1f23; --suave: #5c6570;
+    --borda: #dfe3e8; --acento: #00915a; --acento-fraco: #e6f4ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a; --card: #1d2125; --texto: #e8eaed; --suave: #9aa4af;
+      --borda: #2e343a; --acento: #3ddc97; --acento-fraco: #16302a;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--texto); font-size: 16.5px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65;
+  }
+  .layout { display: flex; gap: 28px; max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+  nav {
+    position: sticky; top: 0; align-self: flex-start; height: 100vh; overflow-y: auto;
+    width: 260px; flex: 0 0 260px; padding: 26px 0 40px; font-size: .86rem;
+  }
+  nav h3 {
+    font-size: .72rem; text-transform: uppercase; letter-spacing: .08em;
+    color: var(--suave); margin: 20px 0 7px;
+  }
+  nav a {
+    display: block; padding: 5px 10px; border-radius: 7px; color: var(--texto);
+    text-decoration: none; border-left: 2px solid transparent;
+  }
+  nav a:hover { background: var(--acento-fraco); border-left-color: var(--acento); }
+  main { flex: 1; min-width: 0; padding: 26px 0 80px; }
+  .doc {
+    background: var(--card); border: 1px solid var(--borda); border-radius: 14px;
+    padding: 30px 34px; margin-bottom: 26px;
+  }
+  h1 { font-size: 1.7rem; letter-spacing: -.02em; margin: 0 0 6px; }
+  h2 {
+    font-size: 1.25rem; margin: 38px 0 14px; padding-top: 14px;
+    border-top: 1px solid var(--borda); scroll-margin-top: 12px;
+  }
+  h3 { font-size: 1.05rem; margin: 26px 0 10px; }
+  p { margin: 10px 0; }
+  ul, ol { margin: 10px 0; padding-left: 24px; }
+  li { margin: 5px 0; }
+  ul.alts { list-style: none; padding-left: 0; }
+  ul.alts li {
+    border: 1px solid var(--borda); border-radius: 9px; padding: 9px 13px; margin: 7px 0;
+    background: var(--bg);
+  }
+  blockquote {
+    margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--acento);
+    background: var(--acento-fraco); border-radius: 0 9px 9px 0; color: var(--texto);
+  }
+  hr { border: 0; border-top: 1px solid var(--borda); margin: 30px 0; }
+  code { background: var(--bg); border: 1px solid var(--borda); border-radius: 5px;
+    padding: 1px 5px; font-size: .88em; }
+  .tabela { overflow-x: auto; margin: 16px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--borda); }
+  th { font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; color: var(--suave); }
+  details.gab {
+    margin: 18px 0; border: 1px solid var(--borda); border-radius: 11px;
+    background: var(--bg); overflow: hidden;
+  }
+  details.gab > summary {
+    cursor: pointer; padding: 12px 16px; font-weight: 600; font-size: .95rem;
+    list-style: none; user-select: none; background: var(--acento-fraco);
+  }
+  details.gab > summary::before { content: "▸ "; color: var(--acento); }
+  details.gab[open] > summary::before { content: "▾ "; }
+  details.gab > *:not(summary) { padding: 0 16px; }
+  details.gab > p:first-of-type { padding-top: 12px; }
+  details.gab > *:last-child { padding-bottom: 14px; }
+  .ferramentas {
+    display: flex; gap: 10px; flex-wrap: wrap; align-items: center;
+    margin-bottom: 22px; font-size: .88rem;
+  }
+  .ferramentas button {
+    font: inherit; border: 1px solid var(--borda); background: var(--card);
+    color: var(--texto); border-radius: 8px; padding: 7px 13px; cursor: pointer;
+  }
+  .ferramentas button:hover { border-color: var(--acento); }
+  .ferramentas a { color: var(--acento); font-weight: 600; }
+  @media (max-width: 900px) {
+    nav { display: none; }
+    .layout { padding: 0 12px; }
+    .doc { padding: 20px 16px; }
+  }
+  @media print {
+    nav, .ferramentas { display: none; }
+    body { background: #fff; font-size: 11pt; }
+    .doc { border: 0; padding: 0; }
+    details.gab { border: 1px solid #ccc; }
+    details.gab > *:not(summary) { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+  <nav><h3>Guia de conceitos</h3><a href='#d1-petrobras-transpetro-engenharia-mecânica'>Petrobras / Transpetro — Engenharia Mecânica</a><a href='#d1-1-resistência-dos-materiais-o-que-realmente-está-acontecendo'>Resistência dos Materiais — o que realmente está acontecendo</a><a href='#d1-2-mecânica-dos-fluidos-energia-em-metros-de-coluna'>Mecânica dos Fluidos — energia em metros de coluna</a><a href='#d1-3-termodinâmica-por-que-não-dá-para-converter-tudo-em-trabalho'>Termodinâmica — por que não dá para converter tudo em trabalho</a><a href='#d1-4-transferência-de-calor-resistências-em-série'>Transferência de Calor — resistências em série</a><a href='#d1-5-materiais-e-tratamentos-térmicos-o-que-o-calor-faz-com-o-aço'>Materiais e Tratamentos Térmicos — o que o calor faz com o aço</a><a href='#d1-6-soldagem-e-end-o-problema-está-sempre-na-vizinhança'>Soldagem e END — o problema está sempre na vizinhança</a><a href='#d1-7-vasos-de-pressão-de-onde-vem-pd2t'>Vasos de Pressão — de onde vem pD/2t</a><a href='#d1-8-corrosão-e-tubulações-a-pilha-que-ninguém-quis-montar'>Corrosão e Tubulações — a pilha que ninguém quis montar</a><a href='#d1-9-máquinas-de-fluxo-a-curva-explica-tudo'>Máquinas de Fluxo — a curva explica tudo</a><a href='#d1-10-elementos-de-máquinas-os-detalhes-que-quebram'>Elementos de Máquinas — os detalhes que quebram</a><a href='#d1-11-manutenção-e-confiabilidade-números-que-decidem-política'>Manutenção e Confiabilidade — números que decidem política</a><a href='#d1-12-e-13-blocos-de-aprofundamento'>12 e 13. Blocos de aprofundamento</a><a href='#d1-14-tubulações-o-vocabulário-que-se-cobra'>Tubulações — o vocabulário que se cobra</a><a href='#d1-15-sms-a-lógica-das-camadas'>SMS — a lógica das camadas</a><a href='#d1-16-inglês-técnico-estratégia-não-fluência'>Inglês Técnico — estratégia, não fluência</a><a href='#d1-como-usar-este-guia'>Como usar este guia</a><h3>Parte 1 - Blocos 1 a 11</h3><a href='#d2-petrobras-transpetro-conhecimentos-específicos-estilo-cesgranrio'>Petrobras / Transpetro — Conhecimentos Específicos (estilo Cesgranrio)</a><a href='#d2-1-resistência-dos-materiais'>Resistência dos Materiais</a><a href='#d2-2-mecânica-dos-fluidos'>Mecânica dos Fluidos</a><a href='#d2-3-termodinâmica-e-ciclos'>Termodinâmica e Ciclos</a><a href='#d2-4-transferência-de-calor-e-trocadores'>Transferência de Calor e Trocadores</a><a href='#d2-5-materiais-e-tratamentos-térmicos'>Materiais e Tratamentos Térmicos</a><a href='#d2-6-soldagem-e-ensaios-não-destrutivos'>Soldagem e Ensaios Não Destrutivos</a><a href='#d2-7-vasos-de-pressão-caldeiras-e-nr-13'>Vasos de Pressão, Caldeiras e NR-13</a><a href='#d2-8-tubulações-válvulas-e-corrosão'>Tubulações, Válvulas e Corrosão</a><a href='#d2-9-máquinas-de-fluxo'>Máquinas de Fluxo</a><a href='#d2-10-elementos-de-máquinas-e-lubrificação'>Elementos de Máquinas e Lubrificação</a><a href='#d2-11-manutenção-confiabilidade-e-vibração'>Manutenção, Confiabilidade e Vibração</a><a href='#d2-fórmulas-para-memorizar-folha-de-revisão-rápida'>Fórmulas para memorizar (folha de revisão rápida)</a><a href='#d2-pegadinhas-recorrentes-da-banca'>Pegadinhas recorrentes da banca</a><h3>Parte 2 - Blocos 12 a 16</h3><a href='#d3-petrobras-transpetro-engenheiro-mecânico'>Petrobras / Transpetro — Engenheiro Mecânico</a><a href='#d3-12-vasos-de-pressão-e-caldeiras-aprofundamento'>Vasos de Pressão e Caldeiras — Aprofundamento</a><a href='#d3-13-máquinas-de-fluxo-aprofundamento'>Máquinas de Fluxo — Aprofundamento</a><a href='#d3-14-tubulações-isométricos-e-especificação-de-material'>Tubulações, Isométricos e Especificação de Material</a><a href='#d3-15-sms-e-segurança-de-processo'>SMS e Segurança de Processo</a><a href='#d3-16-inglês-técnico'>Inglês Técnico</a><h3>Discursivas resolvidas</h3><a href='#d4-petrobras-transpetro-engenheiro-mecânico'>Petrobras / Transpetro — Engenheiro Mecânico</a><a href='#d4-p1-dimensionamento-de-vaso-de-pressão-asme-viii-div-1'>P1 — Dimensionamento de vaso de pressão (ASME VIII Div. 1)</a><a href='#d4-p2-seleção-e-verificação-de-bomba-centrífuga'>P2 — Seleção e verificação de bomba centrífuga</a><a href='#d4-p3-trocador-de-calor-casco-e-tubos'>P3 — Trocador de calor casco e tubos</a><a href='#d4-p4-ciclo-rankine-simples'>P4 — Ciclo Rankine simples</a><a href='#d4-p5-eixo-sob-flexão-e-torção-combinadas'>P5 — Eixo sob flexão e torção combinadas</a><a href='#d4-p6-coluna-euler-ou-johnson'>P6 — Coluna: Euler ou Johnson?</a><a href='#d4-p7-perda-de-carga-em-linha-de-recalque'>P7 — Perda de carga em linha de recalque</a><a href='#d4-p8-isolamento-térmico-de-linha-de-vapor'>P8 — Isolamento térmico de linha de vapor</a><a href='#d4-p9-vida-remanescente-e-intervalo-de-inspeção-api-510'>P9 — Vida remanescente e intervalo de inspeção (API 510)</a><a href='#d4-p10-confiabilidade-e-disponibilidade-de-sistema'>P10 — Confiabilidade e disponibilidade de sistema</a><a href='#d4-p11-compressor-alternativo-eficiência-volumétrica-e-estágios'>P11 — Compressor alternativo: eficiência volumétrica e estágios</a><a href='#d4-p12-soldabilidade-carbono-equivalente-e-procedimento'>P12 — Soldabilidade: carbono equivalente e procedimento</a></nav>
+  <main>
+    <div class="ferramentas">
+      <button id="btn-abrir">Abrir todos os gabaritos</button>
+      <button id="btn-fechar">Fechar todos</button>
+      <a href="quiz.html">Ir para o quiz &rarr;</a>
+    </div>
+    <section class='doc' id='d1'><h1 id='d1-guia-de-conceitos-entendendo-o-porquê'>Guia de Conceitos — Entendendo o &quot;Porquê&quot;</h1>
+<h2 id='d1-petrobras-transpetro-engenharia-mecânica'>Petrobras / Transpetro — Engenharia Mecânica</h2>
+<blockquote>Este guia não é banco de questões: é a explicação do raciocínio por trás de cada bloco. A ideia é que, depois de ler a seção correspondente, o gabarito comentado deixe de ser decoreba e passe a fazer sentido. Leia a seção <strong>antes</strong> de refazer as questões daquele tema.</blockquote>
+<hr>
+<h2 id='d1-1-resistência-dos-materiais-o-que-realmente-está-acontecendo'>1. Resistência dos Materiais — o que realmente está acontecendo</h2>
+<h3 id='d1-tensão-é-força-espalhada'>Tensão é força espalhada</h3>
+<p>Quando você aperta um prego com o dedo, dói; quando aperta um tijolo com a mesma força, não dói. A força é a mesma — o que muda é a <strong>área</strong> onde ela se distribui. É isso que a tensão mede: σ = F/A. Toda a resistência dos materiais é uma variação desse tema, respondendo à pergunta <em>&quot;quão concentrada está a força neste ponto?&quot;</em>.</p>
+<p>Existem dois tipos básicos:</p>
+<ul><li><strong>Tensão normal (σ)</strong> — força perpendicular à superfície, tentando <strong>afastar</strong> ou <strong>esmagar</strong> as fibras do material (tração e compressão).</li><li><strong>Tensão de cisalhamento (τ)</strong> — força paralela à superfície, tentando <strong>deslizar</strong> uma camada sobre a outra (é o que acontece quando você corta papel com tesoura).</li></ul>
+<h3 id='d1-flexão-a-viga-que-estica-embaixo-e-comprime-em-cima'>Flexão: a viga que estica embaixo e comprime em cima</h3>
+<p>Pegue uma borracha escolar e desenhe linhas verticais nela. Ao dobrá-la, as linhas do lado de fora se afastam (tração) e as do lado de dentro se aproximam (compressão). No meio existe uma camada que não muda: a <strong>linha neutra</strong>.</p>
+<p>Daí sai σ = M·c/I:</p>
+<ul><li><strong>M</strong> é o momento fletor (o quanto se está tentando dobrar);</li><li><strong>c</strong> é a distância da linha neutra até o ponto mais afastado — quanto mais longe da linha neutra, maior a tensão. Por isso as fibras externas rompem primeiro;</li><li><strong>I</strong> é o <strong>momento de inércia da seção</strong>, e este é o conceito que quase todo mundo entende mal.</li></ul>
+<p><strong>O que é I, na prática:</strong> pegue uma régua de plástico. Deitada, você a dobra com dois dedos; em pé, ela quase não dobra. É a <strong>mesma régua</strong>, a mesma área, o mesmo material. O que mudou foi a <strong>distribuição</strong> da área em relação ao eixo de flexão. I mede exatamente isso — e cresce com o <strong>cubo</strong> da altura. Dobrar a altura de uma viga retangular a torna 8 vezes mais rígida à flexão. É por isso que perfis I e H existem: eles jogam o material para longe da linha neutra, onde ele trabalha.</p>
+<h3 id='d1-torção-por-que-o-eixo-vazado-é-tão-bom'>Torção: por que o eixo vazado é tão bom</h3>
+<p>Ao torcer um eixo, o material bem no centro quase não se deforma (ele está no eixo de rotação), enquanto a superfície externa é a que mais sofre. A tensão cresce linearmente do centro para fora. Consequência prática: <strong>o miolo de um eixo maciço é quase peso morto</strong>. Um eixo vazado com a mesma resistência é bem mais leve — princípio usado em eixos de transmissão e hastes de perfuração.</p>
+<p>Fórmula: τ = 16T/(πd³). Note o <strong>d³</strong>: aumentar o diâmetro em 25 % quase dobra a capacidade de torque.</p>
+<h3 id='d1-flambagem-falha-por-instabilidade-não-por-resistência'>Flambagem: falha por instabilidade, não por resistência</h3>
+<p>Este é o conceito que mais confunde. Pegue uma régua e comprima-a pelas pontas: ela não esmaga, ela <strong>escapa para o lado</strong> e dobra. Isso é flambagem — a peça perde a estabilidade muito antes de a tensão chegar perto do limite do material.</p>
+<p>A fórmula de Euler, P_cr = π²EI/L_e², diz três coisas importantes:</p>
+<ol><li>Depende de <strong>E</strong> (rigidez) e de <strong>I</strong> (geometria), mas <strong>não</strong> da resistência do material. Trocar um aço comum por um aço de alta resistência <strong>não aumenta</strong> a carga de flambagem de uma coluna esbelta. Isso é contraintuitivo e a banca adora.</li><li>Depende do <strong>quadrado do comprimento</strong>. Dobrar o comprimento reduz a capacidade a um quarto. Por isso se colocam travamentos intermediários.</li><li><strong>L_e</strong> (comprimento efetivo ou de flambagem) traduz como as pontas estão presas. Engastar as duas pontas reduz L_e à metade e, portanto, <strong>quadruplica</strong> a carga crítica. Extremidade livre é o pior caso (L_e = 2L).</li></ol>
+<p>E há o limite de validade: Euler só vale para colunas <strong>esbeltas</strong>. Uma coluna curta e grossa simplesmente esmaga por escoamento. É por isso que se calcula o índice de esbeltez λ = L_e/r e se compara com λ_c antes de escolher a fórmula.</p>
+<h3 id='d1-critérios-de-falha-traduzindo-o-complicado-para-o-simples'>Critérios de falha: traduzindo o complicado para o simples</h3>
+<p>O ensaio de tração dá um único número: o material escoa a, digamos, 250 MPa. Mas na peça real existem tensões em várias direções ao mesmo tempo. Como comparar?</p>
+<p>A solução é calcular uma <strong>tensão equivalente</strong>: &quot;este estado complicado de tensões equivale a puxar o corpo de prova com quantos MPa?&quot;. <strong>Von Mises</strong> faz isso pela energia de distorção (a energia que muda a <em>forma</em>, não o volume); <strong>Tresca</strong> faz pelo máximo cisalhamento. Tresca sempre dá um valor um pouco maior de tensão equivalente, logo é mais conservador — no máximo 15,5 % de diferença.</p>
+<h3 id='d1-fadiga-a-falha-silenciosa'>Fadiga: a falha silenciosa</h3>
+<p>Um clipe de papel dobrado uma vez não quebra; dobrado 20 vezes, quebra. Nenhuma dessas dobras chegou perto da resistência do material. Isso é fadiga: <strong>carregamento cíclico faz nascer uma trinca microscópica que cresce a cada ciclo</strong> até a seção remanescente romper de vez.</p>
+<p>Três consequências práticas: (i) fadiga é responsável pela maioria das falhas de eixos, molas e tubulações vibrando; (ii) a trinca sempre nasce em um <strong>concentrador de tensão</strong> (rasgo de chaveta, mudança brusca de seção, furo, marca de solda, risco de usinagem); (iii) o acabamento superficial importa muito. Goodman é apenas a fórmula que combina a parte <strong>alternada</strong> da tensão (que causa o dano) com a parte <strong>média</strong> (que abre a trinca e piora tudo).</p>
+<hr>
+<h2 id='d1-2-mecânica-dos-fluidos-energia-em-metros-de-coluna'>2. Mecânica dos Fluidos — energia em metros de coluna</h2>
+<h3 id='d1-por-que-se-mede-pressão-em-metros'>Por que se mede pressão em &quot;metros&quot;</h3>
+<p>Bombeadores falam em &quot;altura manométrica de 40 metros&quot; mesmo quando não há nenhuma altura envolvida. O motivo: dividindo a energia pelo <strong>peso</strong> do fluido, a unidade que sobra é metro. É uma forma de comparar energias diferentes na mesma régua — pressão, velocidade e altura viram todas &quot;metros&quot;.</p>
+<p>Bernoulli é essa contabilidade: <strong>pressão + velocidade + altura = constante</strong>. Se o fluido acelera (tubo estrangulado), alguma coisa tem de pagar a conta — e quem paga é a pressão, que cai. É o princípio do venturi, do carburador e da asa de avião.</p>
+<h3 id='d1-perda-de-carga-o-pedágio-do-atrito'>Perda de carga: o pedágio do atrito</h3>
+<p>Bernoulli puro é fluido ideal. No mundo real, o atrito com a parede consome energia, que vira calor e não volta. Essa perda é h_f = f·(L/D)·(V²/2g), e o que interessa dela é o comportamento:</p>
+<ul><li><strong>Proporcional ao comprimento</strong> — linha duas vezes mais longa, perda dobrada;</li><li><strong>Proporcional ao quadrado da velocidade</strong> — dobrar a vazão <strong>quadruplica</strong> a perda. É o fato mais útil da disciplina;</li><li><strong>Inversamente proporcional ao diâmetro</strong> (na verdade a D⁵ quando se escreve em função da vazão) — daí um pequeno aumento de diâmetro derrubar a perda de forma brutal.</li></ul>
+<p>O <strong>fator de atrito f</strong> vem do diagrama de Moody. Em regime laminar ele só depende de Reynolds (f = 64/Re); em regime turbulento plenamente desenvolvido, só da rugosidade.</p>
+<h3 id='d1-reynolds-quem-manda-no-escoamento'>Reynolds: quem manda no escoamento</h3>
+<p>Re = V·D/ν compara <strong>inércia</strong> (o fluido querendo seguir em frente e se desorganizar) com <strong>viscosidade</strong> (o fluido querendo se manter em camadas ordenadas). Re baixo → a viscosidade vence → escoamento laminar, camadas deslizando. Re alto → a inércia vence → turbulência, redemoinhos. Na prática industrial com água, quase tudo é turbulento.</p>
+<h3 id='d1-npsh-o-conceito-mais-mal-entendido-da-engenharia-mecânica'>NPSH: o conceito mais mal-entendido da engenharia mecânica</h3>
+<p><strong>Uma bomba não puxa líquido.</strong> Ela cria uma região de baixa pressão na entrada, e quem empurra o líquido para dentro é a <strong>pressão atmosférica</strong> (ou a coluna de líquido do tanque). Essa é a chave de tudo.</p>
+<p>Agora, um segundo fato: todo líquido ferve se a pressão cair o suficiente. Água ferve a 100 °C ao nível do mar, mas ferve a 25 °C se você baixar a pressão para 3,2 kPa. Essa pressão de fervura é a <strong>pressão de vapor (p_v)</strong>.</p>
+<p>Junte os dois: se a pressão na entrada da bomba cair abaixo da pressão de vapor, o líquido <strong>ferve dentro da bomba</strong>. As bolhas são arrastadas para a região de alta pressão do rotor e implodem violentamente, arrancando pedaços de metal. Isso é <strong>cavitação</strong> — o ruído clássico é de &quot;bomba moendo cascalho&quot;.</p>
+<ul><li><strong>NPSH disponível</strong> é a folga de pressão que a <em>instalação</em> oferece acima da pressão de vapor. Ele <strong>aumenta</strong> com a pressão atmosférica e com o líquido estar acima da bomba; <strong>diminui</strong> com a temperatura (que sobe a p_v), com a bomba estar acima do nível e com a perda de carga na sucção.</li><li><strong>NPSH requerido</strong> é quanto a <em>bomba</em> consome internamente antes de o líquido chegar às pás. Vem da curva do fabricante e cresce com a vazão.</li></ul>
+<p>Regra: <strong>NPSH_d &gt; NPSH_r</strong>, com margem. E o motivo de tantas bombas de produto quente ficarem em cotas baixas, com o vaso lá em cima, é exatamente esse.</p>
+<hr>
+<h2 id='d1-3-termodinâmica-por-que-não-dá-para-converter-tudo-em-trabalho'>3. Termodinâmica — por que não dá para converter tudo em trabalho</h2>
+<h3 id='d1-as-duas-leis-em-português'>As duas leis, em português</h3>
+<p><strong>Primeira lei:</strong> energia não some, só muda de forma. É a contabilidade.</p>
+<p><strong>Segunda lei:</strong> energia tem <strong>qualidade</strong>, e a qualidade só piora. Trabalho vira calor 100 % (é só esfregar as mãos); calor <strong>nunca</strong> vira trabalho 100 %. Sempre sobra uma parte que precisa ser jogada fora em um reservatório frio.</p>
+<p>É por isso que toda usina térmica tem um condensador jogando calor no mar ou na torre de resfriamento: não é desperdício por incompetência, é <strong>exigência da segunda lei</strong>.</p>
+<h3 id='d1-carnot-e-o-kelvin'>Carnot e o Kelvin</h3>
+<p>η = 1 − T_f/T_q dá o teto teórico de rendimento. Duas leituras:</p>
+<ul><li>Para melhorar o rendimento, ou se <strong>aumenta a temperatura da fonte quente</strong> (limite: o material das palhetas aguenta) ou se <strong>abaixa a do sorvedouro frio</strong> (limite: a temperatura ambiente disponível).</li><li><strong>Kelvin é obrigatório</strong> porque a fórmula é uma razão. Usar °C daria resultados absurdos — com fonte fria a 0 °C, a razão zeraria e o rendimento daria 100 %. Escala relativa não serve para razão.</li></ul>
+<h3 id='d1-o-ciclo-rankine-contado-como-uma-história'>O ciclo Rankine, contado como uma história</h3>
+<ol><li>A <strong>bomba</strong> pressuriza água <strong>líquida</strong> de 10 kPa até 4 MPa. Custa quase nada — 4 kJ/kg. Comprimir vapor até essa pressão custaria centenas de kJ/kg. <strong>É por isso que se condensa o vapor antes de bombear</strong>: comprimir líquido é barato.</li><li>A <strong>caldeira</strong> aquece, ferve e superaquece. Aqui entra praticamente toda a energia do ciclo.</li><li>A <strong>turbina</strong> expande o vapor e produz trabalho.</li><li>O <strong>condensador</strong> transforma o vapor de volta em líquido, rejeitando calor.</li></ol>
+<p>O <strong>título (x)</strong> é a fração de vapor na mistura: x = 0,82 significa 82 % vapor e 18 % gotas de água líquida. E gotas a 300 m/s batendo nas palhetas do último estágio <strong>erodem o metal</strong>. Por isso se exige título acima de ~0,88 na exaustão, e por isso existe o <strong>reaquecimento</strong>: expande-se até uma pressão intermediária, volta-se à caldeira para reaquecer e expande-se de novo — o vapor termina mais &quot;seco&quot;.</p>
+<h3 id='d1-brayton-e-a-regeneração'>Brayton e a regeneração</h3>
+<p>O ciclo da turbina a gás: comprime ar, queima combustível, expande nos estágios da turbina. Boa parte do trabalho da turbina é consumida pelo próprio compressor.</p>
+<p>O <strong>regenerador</strong> só faz sentido se os gases de escape estiverem <strong>mais quentes</strong> que o ar na saída do compressor — caso contrário ele esfriaria o ar em vez de aquecê-lo. Como a compressão aquece o ar, razões de pressão altas deixam o ar de saída tão quente que o regenerador perde a utilidade. Daí a regra: <strong>regeneração combina com razão de pressão baixa</strong>.</p>
+<hr>
+<h2 id='d1-4-transferência-de-calor-resistências-em-série'>4. Transferência de Calor — resistências em série</h2>
+<h3 id='d1-o-truque-que-resolve-quase-tudo'>O truque que resolve quase tudo</h3>
+<p>Pense em calor como corrente elétrica e em diferença de temperatura como tensão. Aí cada obstáculo à passagem do calor é uma <strong>resistência térmica</strong>, e resistências em série se somam:</p>
+<p>q = ΔT / (R₁ + R₂ + R₃ + ...)</p>
+<ul><li><strong>Condução em parede plana:</strong> R = L/(k·A). Mais espessura, mais resistência.</li><li><strong>Condução em parede cilíndrica:</strong> R = ln(r₂/r₁)/(2πkL) — aparece o logaritmo porque a área de passagem cresce à medida que o calor caminha para fora.</li><li><strong>Convecção:</strong> R = 1/(h·A).</li></ul>
+<p>Com isso você resolve isolamento de tubulação, parede de forno, tubo de trocador com incrustação dos dois lados — tudo é a mesma soma. E, como em circuito elétrico, <strong>a maior resistência domina</strong>: adianta pouco melhorar as outras.</p>
+<h3 id='d1-por-que-média-logarítmica-e-não-média-simples'>Por que média logarítmica e não média simples</h3>
+<p>Ao longo de um trocador, o fluido quente esfria e o frio esquenta — logo a diferença de temperatura entre eles <strong>muda de ponta a ponta</strong>. Como a troca de calor é proporcional a essa diferença, ela também varia. A média correta dessa variação exponencial é a <strong>logarítmica (MLDT)</strong>, não a aritmética.</p>
+<p><strong>Contracorrente x corrente paralela:</strong> em contracorrente, os fluidos correm em sentidos opostos e a diferença de temperatura se mantém razoavelmente uniforme ao longo de todo o trocador. Em corrente paralela, começa com uma diferença enorme e termina quase zerada — e naquele trecho final quase não há troca. Resultado: <strong>contracorrente sempre exige menos área</strong> e ainda permite que o frio saia mais quente que a saída do quente (cruzamento de temperatura), o que é impossível em paralelo.</p>
+<h3 id='d1-u-e-incrustação'>U e incrustação</h3>
+<p>O coeficiente global U junta todas as resistências (película interna + parede + película externa + sujeira). A <strong>incrustação</strong> é uma resistência que <strong>cresce com o tempo de campanha</strong> — é por isso que se projeta o trocador com área sobrando e se programa limpeza. Um trocador que &quot;não troca mais&quot; quase sempre está sujo, não subdimensionado.</p>
+<hr>
+<h2 id='d1-5-materiais-e-tratamentos-térmicos-o-que-o-calor-faz-com-o-aço'>5. Materiais e Tratamentos Térmicos — o que o calor faz com o aço</h2>
+<h3 id='d1-o-aço-é-uma-solução-de-carbono-em-ferro'>O aço é uma solução de carbono em ferro</h3>
+<p>O ferro puro muda de arranjo atômico conforme a temperatura: à temperatura ambiente é <strong>ferrita</strong> (arranjo CCC, cúbico de corpo centrado), e acima de ~912 °C vira <strong>austenita</strong> (CFC, cúbico de faces centradas). A diferença que interessa: <strong>a austenita dissolve muito mais carbono</strong> que a ferrita — cerca de 2 % contra 0,02 %.</p>
+<p>Tudo o que se faz com tratamento térmico decorre disso. Ao aquecer o aço acima da linha crítica, o carbono se dissolve por igual na austenita. O que acontece depois <strong>depende da velocidade de resfriamento</strong>:</p>
+<ul><li><strong>Resfriamento lento (recozimento):</strong> o carbono tem tempo de se organizar em lâminas de cementita alternadas com ferrita — é a <strong>perlita</strong>. Aço mole e dúctil.</li><li><strong>Resfriamento ao ar (normalização):</strong> perlita mais fina, um pouco mais dura.</li><li><strong>Resfriamento brusco em água ou óleo (têmpera):</strong> o carbono <strong>não tem tempo</strong> de sair de onde está. Ele fica preso à força numa estrutura distorcida chamada <strong>martensita</strong> (TCC). É como fechar um armário empurrando a porta com o joelho: fica tudo tensionado por dentro. Resultado: durissima e frágil.</li></ul>
+<p>E é por isso que a têmpera <strong>nunca vem sozinha</strong>. O <strong>revenido</strong> reaquece a peça a uma temperatura moderada, permitindo que parte dessas tensões se alivie e um pouco de carbono precipite: perde-se um pouco de dureza e ganha-se muita tenacidade. Esse par <strong>têmpera + revenido</strong> é o tratamento das engrenagens, eixos e ferramentas.</p>
+<h3 id='d1-inox-o-filme-invisível'>Inox: o filme invisível</h3>
+<p>O aço inoxidável não é inoxidável por ser &quot;mais nobre&quot;. Ele contém no mínimo ~11 % de <strong>cromo</strong>, que reage com o oxigênio e forma na superfície uma camada de óxido de cromo finíssima, aderente e <strong>autorregenerável</strong>: a <strong>camada passiva</strong>. Riscou? Ela se reconstitui sozinha em contato com o ar.</p>
+<p>Agora entenda a <strong>sensitização</strong>: se o aço austenítico permanecer entre ~425 e 815 °C (o que acontece na zona termicamente afetada de uma solda), o carbono migra para os contornos de grão e captura o cromo, formando carbonetos Cr₂₃C₆. A região vizinha ao contorno <strong>fica pobre em cromo</strong> e perde a camada passiva. O resultado é corrosão justamente ao longo dos contornos de grão — <strong>corrosão intergranular</strong> — e a peça se desfaz em grãos. As soluções atacam a causa: tirar o carbono (graus <strong>L</strong>, como 316L) ou dar ao carbono um parceiro preferencial (Ti ou Nb, nos graus <strong>estabilizados</strong> 321 e 347).</p>
+<h3 id='d1-corrosão-sob-tensão-cst'>Corrosão sob tensão (CST)</h3>
+<p>Precisa de <strong>três coisas ao mesmo tempo</strong>: material suscetível + meio específico + tensão de tração. Tire uma das três e o problema desaparece — o que explica por que o alívio de tensões (PWHT) é tão eficaz: ele elimina a perna &quot;tensão&quot;. No inox austenítico o vilão clássico é o <strong>cloreto</strong>; nos aços-carbono em meio com H₂S, é o <strong>hidrogênio</strong> que penetra no metal e o fragiliza.</p>
+<hr>
+<h2 id='d1-6-soldagem-e-end-o-problema-está-sempre-na-vizinhança'>6. Soldagem e END — o problema está sempre na vizinhança</h2>
+<h3 id='d1-a-zta-é-onde-a-solda-falha'>A ZTA é onde a solda falha</h3>
+<p>Soldar é fundir localmente. A poça de fusão solidifica com estrutura bruta de fusão, mas o que costuma dar problema é a região <strong>ao lado</strong> dela: a <strong>Zona Termicamente Afetada (ZTA)</strong>, que não chegou a fundir mas sofreu um ciclo térmico severo — subiu a 1.000 °C e desceu rapidamente porque a massa fria do metal ao redor funciona como um enorme dissipador.</p>
+<p>Percebeu? Isso é exatamente uma <strong>têmpera acidental</strong>. Se o aço tiver carbono suficiente, a ZTA vira martensita frágil sem que ninguém tenha pedido.</p>
+<h3 id='d1-trinca-a-frio-quatro-fatores-simultâneos'>Trinca a frio: quatro fatores simultâneos</h3>
+<ol><li><strong>Hidrogênio</strong> (vem da umidade do revestimento do eletrodo, de óleo, de ferrugem);</li><li><strong>Microestrutura frágil</strong> (a martensita da ZTA);</li><li><strong>Tensão de tração</strong> (residual da própria contração da solda);</li><li><strong>Temperatura baixa</strong> (abaixo de ~150 °C, e a trinca pode aparecer até 48 h depois — por isso o END final é feito com 48 h de espera).</li></ol>
+<p>Cada cuidado do procedimento derruba um fator: <strong>eletrodo de baixo hidrogênio ressecado</strong> (fator 1), <strong>pré-aquecimento</strong>, que desacelera o resfriamento e evita a martensita (fator 2), <strong>PWHT</strong> para aliviar tensões (fator 3) e <strong>controle de interpasse</strong> (fatores 2 e 4).</p>
+<p>O <strong>carbono equivalente</strong> é só uma nota que traduz a composição química em &quot;risco de temperar acidentalmente&quot;: quanto maior, mais cuidado o procedimento exige.</p>
+<h3 id='d1-ensaios-não-destrutivos-cada-um-enxerga-uma-coisa'>Ensaios não destrutivos: cada um enxerga uma coisa</h3>
+<div class='tabela'><table><thead><tr><th>Método</th><th>Enxerga</th><th>Limitação</th></tr></thead><tbody><tr><td>Visual</td><td>Superfície</td><td>Só o óbvio</td></tr><tr><td>Líquido penetrante (LP)</td><td>Descontinuidade <strong>aberta</strong> à superfície</td><td>Não vê nada interno; peça não pode ser porosa</td></tr><tr><td>Partículas magnéticas (PM)</td><td>Superficial e um pouco abaixo</td><td><strong>Só material ferromagnético</strong> (não serve para inox austenítico nem alumínio)</td></tr><tr><td>Ultrassom (US)</td><td>Volume inteiro, ótimo para <strong>trincas</strong></td><td>Exige operador qualificado; ruim em geometria complexa</td></tr><tr><td>Radiografia (RX)</td><td>Volume, ótimo para <strong>porosidade e inclusão</strong></td><td>Ruim para trinca fechada perpendicular ao feixe; risco radiológico</td></tr></tbody></table></div>
+<p>A lógica é geométrica: a radiografia depende da <strong>falta de material</strong> para gerar contraste no filme, e uma trinca fina de canto quase não retira material no caminho do feixe. Já o ultrassom depende da <strong>reflexão em uma superfície</strong>, e uma trinca planar é um refletor excelente. Por isso os dois são complementares, não substitutos.</p>
+<hr>
+<h2 id='d1-7-vasos-de-pressão-de-onde-vem-pd2t'>7. Vasos de Pressão — de onde vem pD/2t</h2>
+<h3 id='d1-a-dedução-em-30-segundos'>A dedução em 30 segundos</h3>
+<p>Imagine um vaso cilíndrico cortado ao meio no sentido do comprimento, como um cano serrado longitudinalmente. A pressão interna empurra as duas metades para longe uma da outra. A força que separa é <strong>pressão × área projetada</strong> = p·(D·L). Quem segura são as duas paredes de espessura t ao longo do comprimento L: força resistente = σ·(2·t·L).</p>
+<p>Igualando: p·D·L = σ·2·t·L ⟹ <strong>σ = pD/2t</strong>. Essa é a tensão <strong>circunferencial</strong>.</p>
+<p>Agora corte o vaso transversalmente, como quem fatia o cano. A força que separa é p·(πD²/4) e quem segura é o anel de parede, σ·(πD·t). Igualando: <strong>σ = pD/4t</strong>, a tensão <strong>longitudinal</strong> — exatamente a <strong>metade</strong> da anterior.</p>
+<p>Consequência prática que a banca cobra: como a tensão circunferencial é o dobro, um vaso que rompe por sobrepressão abre uma <strong>trinca longitudinal</strong> (no sentido do comprimento). É também por isso que a espessura do costado é determinada pela fórmula circunferencial, e a junta soldada <strong>longitudinal</strong> é a mais exigente — daí a eficiência de junta E aparecer justamente nessa fórmula.</p>
+<h3 id='d1-por-que-a-fórmula-do-asme-tem-aquele-06p'>Por que a fórmula do ASME tem aquele &quot;− 0,6P&quot;</h3>
+<p>t = PR/(SE − 0,6P) é a fórmula de parede fina <strong>corrigida</strong>. Aquele termo é um ajuste empírico que aproxima o resultado da solução exata de parede espessa (Lamé), tornando a fórmula segura em uma faixa maior de espessuras. Não vale a pena decorar a origem — vale saber que <strong>a fórmula do costado tem &quot;− 0,6P&quot; e a dos tampos tem &quot;− 0,2P&quot;</strong>.</p>
+<h3 id='d1-os-três-p-que-todo-mundo-confunde'>Os três &quot;P&quot; que todo mundo confunde</h3>
+<ul><li><strong>Pressão de projeto:</strong> o valor que o projetista escolheu como base de cálculo, com margem sobre a operação normal.</li><li><strong>PMTA (ou MAWP):</strong> a maior pressão que o equipamento <strong>realmente aguenta</strong>, calculada de volta a partir da espessura que foi instalada, já descontada a corrosão, na temperatura de projeto. Como se arredonda a espessura para a chapa comercial, a PMTA costuma ficar <strong>acima</strong> da pressão de projeto. É a PMTA que define onde a válvula de segurança abre.</li><li><strong>Pressão de teste hidrostático:</strong> 1,3 × PMTA. É maior que tudo, mas é um esforço momentâneo, controlado, com água (líquido, que quase não armazena energia) e à temperatura ambiente.</li></ul>
+<h3 id='d1-a-lógica-da-nr-13'>A lógica da NR-13</h3>
+<p>A norma classifica os equipamentos combinando duas perguntas simples:</p>
+<ol><li><strong>O que tem dentro?</strong> (classe do fluido: A é inflamável/tóxico, D é água) — mede o estrago se vazar.</li><li><strong>Quanta energia está armazenada?</strong> (o produto <strong>P × V</strong>) — mede o tamanho da explosão.</li></ol>
+<p>Cruzando as duas, sai a <strong>categoria I a V</strong>. Categoria I é a mais crítica (fluido perigoso e muita energia) e por isso tem os prazos de inspeção mais curtos. Um vaso enorme de água pode ser categoria V; um vaso pequeno de GLP pode ser categoria I. Isso responde a metade das questões de NR-13.</p>
+<hr>
+<h2 id='d1-8-corrosão-e-tubulações-a-pilha-que-ninguém-quis-montar'>8. Corrosão e Tubulações — a pilha que ninguém quis montar</h2>
+<h3 id='d1-corrosão-é-eletroquímica-não-ferrugem-por-acaso'>Corrosão é eletroquímica, não &quot;ferrugem por acaso&quot;</h3>
+<p>Para haver corrosão de metal em meio aquoso, precisam existir <strong>quatro elementos</strong> — os mesmos de uma pilha:</p>
+<ol><li><strong>Ânodo</strong> — onde o metal se dissolve (é o que corrói);</li><li><strong>Cátodo</strong> — onde ocorre a reação complementar (redução do oxigênio, em geral);</li><li><strong>Eletrólito</strong> — solo úmido, água, condensado;</li><li><strong>Ligação elétrica</strong> entre ânodo e cátodo.</li></ol>
+<p>Elimine qualquer um dos quatro e a corrosão para. É isso que fazem a <strong>pintura</strong> (corta o contato com o eletrólito), a <strong>junta isolante</strong> (corta a ligação elétrica) e a <strong>proteção catódica</strong> (força a estrutura inteira a ser cátodo, jogando o papel de ânodo em outra peça).</p>
+<p><strong>Proteção catódica</strong> tem duas formas: com <strong>anodo de sacrifício</strong> (um metal menos nobre — zinco, magnésio — é ligado à estrutura e corrói no lugar dela) ou com <strong>corrente impressa</strong> (um retificador força a corrente na direção certa, permitindo proteger dutos de dezenas de quilômetros).</p>
+<p><strong>Corrosão galvânica</strong> é a mesma pilha, montada sem querer: dois metais diferentes em contato. O detalhe crítico é a <strong>relação de áreas</strong> — um parafuso de aço pequeno em uma chapa de cobre grande fura rapidinho, porque toda a corrente do cátodo enorme se concentra num ânodo minúsculo. O inverso (parafuso de cobre em chapa de aço) é bem menos grave.</p>
+<h3 id='d1-tensão-primária-x-secundária-a-diferença-que-define-a-flexibilidade'>Tensão primária x secundária: a diferença que define a flexibilidade</h3>
+<p>Este ponto é sutil e vale a questão:</p>
+<ul><li><strong>Tensão primária</strong> vem de uma <strong>carga</strong> que não desaparece: pressão interna, peso. Se a peça deformar, a carga continua lá. Passou do limite, <strong>rompe</strong>.</li><li><strong>Tensão secundária</strong> vem de uma <strong>deformação imposta</strong>: a dilatação térmica quer esticar o tubo, e o suporte não deixa. Se o material escoar um pouquinho, a tensão se <strong>alivia sozinha</strong> — a deformação já foi acomodada. É <strong>autolimitada</strong>.</li></ul>
+<p>Por isso a dilatação térmica não causa ruptura imediata; ela causa <strong>fadiga por ciclos térmicos</strong> (a cada partida e parada) e, principalmente, <strong>empurra os bocais dos equipamentos</strong>. Análise de flexibilidade existe muito mais para proteger o bocal da bomba e da turbina do que para proteger o tubo.</p>
+<hr>
+<h2 id='d1-9-máquinas-de-fluxo-a-curva-explica-tudo'>9. Máquinas de Fluxo — a curva explica tudo</h2>
+<h3 id='d1-o-que-a-bomba-centrífuga-realmente-faz'>O que a bomba centrífuga realmente faz</h3>
+<p>O rotor gira e joga o líquido para fora por efeito centrífugo, entregando a ele <strong>velocidade</strong>. Em seguida, a voluta (aquela caracol da carcaça) vai alargando a seção e <strong>desacelerando</strong> o líquido — e, por Bernoulli, o que ele perde de velocidade ganha de pressão. Bomba centrífuga, portanto, é um conversor: energia mecânica → velocidade → pressão.</p>
+<p>Isso explica a <strong>curva H × Q</strong>: quanto mais vazão passa, menos tempo o líquido fica no rotor e mais perdas internas existem, então a altura entregue cai. A curva é descendente.</p>
+<h3 id='d1-ponto-de-operação-o-encontro-de-duas-curvas'>Ponto de operação: o encontro de duas curvas</h3>
+<p>A <strong>bomba</strong> oferece uma curva (altura que ela consegue dar para cada vazão). A <strong>instalação</strong> exige outra curva: a altura estática a vencer, mais a perda de carga — que cresce com o quadrado da vazão. O ponto onde as duas se cruzam é onde a bomba vai operar. Não é escolha do operador, é física.</p>
+<p>Fechar parcialmente a válvula de descarga <strong>aumenta a inclinação da curva do sistema</strong> e joga o ponto de operação para a esquerda (menos vazão, mais pressão). Já reduzir a rotação <strong>abaixa a curva da bomba</strong>. Os dois reduzem vazão, mas o primeiro apenas queima energia na válvula, enquanto o segundo economiza de verdade — daí a vantagem do inversor de frequência.</p>
+<h3 id='d1-as-leis-de-semelhança-com-intuição'>As leis de semelhança, com intuição</h3>
+<ul><li><strong>Q ∝ N</strong> — o rotor girando mais rápido despeja proporcionalmente mais volume.</li><li><strong>H ∝ N²</strong> — a altura vem da energia cinética, que depende da <strong>velocidade ao quadrado</strong>.</li><li><strong>P ∝ N³</strong> — potência é vazão × altura, ou seja, N × N².</li></ul>
+<p>Consequência prática enorme: reduzir a rotação em 20 % derruba a potência para 0,8³ = 51 %. <strong>Metade da energia.</strong> É por isso que inversores se pagam rápido.</p>
+<h3 id='d1-centrífuga-x-deslocamento-positivo'>Centrífuga x deslocamento positivo</h3>
+<p>Esta comparação vale muitas questões:</p>
+<div class='tabela'><table><thead><tr><th></th><th>Centrífuga</th><th>Deslocamento positivo</th></tr></thead><tbody><tr><td>O que é imposto</td><td>A <strong>altura</strong> (pressão)</td><td>A <strong>vazão</strong></td></tr><tr><td>Fechar a descarga</td><td>Vazão zera, pressão estabiliza no shut-off, potência <strong>cai</strong></td><td>Pressão <strong>dispara</strong> até romper algo</td></tr><tr><td>Proteção necessária</td><td>Linha de vazão mínima (contra superaquecimento)</td><td><strong>Válvula de alívio</strong> obrigatória</td></tr><tr><td>Líquido viscoso</td><td>Desempenho despenca</td><td>Trabalha bem</td></tr></tbody></table></div>
+<p>Na centrífuga com descarga fechada, o perigo não é a pressão — é que toda a potência do motor continua entrando no líquido parado e vira <strong>calor</strong>. Sem vazão para levar esse calor embora, o líquido ferve dentro da bomba.</p>
+<h3 id='d1-surge-no-compressor-a-mesma-lógica-invertida'>Surge no compressor: a mesma lógica, invertida</h3>
+<p>O compressor centrífugo também tem uma curva de pressão versus vazão. Se a vazão cair demais, chega um ponto em que ele <strong>não consegue mais sustentar a pressão que existe na descarga</strong>. O que acontece então é brutal: o gás da linha volta pelo compressor, a pressão cai, o compressor volta a empurrar, a pressão sobe e o ciclo se repete várias vezes por segundo. Isso é o <strong>surge</strong> — vibração violenta, empuxo axial alternado e mancais destruídos em minutos.</p>
+<p>Repare: surge é problema de vazão <strong>baixa</strong> demais (limite esquerdo da curva). No limite direito existe outro fenômeno, o <strong>stonewall</strong> (bloqueio sônico), quando o gás atinge a velocidade do som na garganta e a vazão não passa mais disso.</p>
+<p>A proteção é a válvula <strong>anti-surge</strong>, que abre um reciclo da descarga para a sucção para garantir vazão mínima passando pela máquina, mesmo quando o processo não a consome.</p>
+<hr>
+<h2 id='d1-10-elementos-de-máquinas-os-detalhes-que-quebram'>10. Elementos de Máquinas — os detalhes que quebram</h2>
+<h3 id='d1-l₁₀-o-rolamento-não-tem-vida-tem-estatística'>L₁₀: o rolamento não tem &quot;vida&quot;, tem estatística</h3>
+<p>A vida nominal L₁₀ = (C/P)^p × 10⁶ rotações significa: <strong>90 % dos rolamentos idênticos sobrevivem a esse número de rotações</strong>; 10 % falham antes. Não existe &quot;durar exatamente X horas&quot; — o mecanismo de falha é fadiga de contato, que é intrinsecamente disperso.</p>
+<p>O expoente <strong>p = 3</strong> (esferas) é o que mais importa: dobrar a carga reduz a vida a <strong>um oitavo</strong>. Cargas maiores destroem rolamentos muito mais rápido do que a intuição sugere — o que explica por que desalinhamento e correia esticada demais matam rolamento.</p>
+<h3 id='d1-lubrificação-separar-as-superfícies'>Lubrificação: separar as superfícies</h3>
+<p>O óleo não serve só para &quot;escorregar&quot;; ele forma um <strong>filme com pressão</strong> que literalmente levanta o eixo e o separa do mancal. A curva de Stribeck mostra três regimes: <strong>limítrofe</strong> (contato metal-metal, atrito alto, na partida), <strong>misto</strong> e <strong>hidrodinâmico</strong> (filme completo, atrito só do cisalhamento do óleo).</p>
+<p>Duas conclusões práticas: (i) a maior parte do desgaste de uma máquina acontece na <strong>partida</strong>, antes de o filme se formar; (ii) óleo grosso demais aumenta o atrito viscoso e o consumo de energia — mais viscoso não é &quot;melhor&quot;.</p>
+<h3 id='d1-vedação-selo-x-gaxeta'>Vedação: selo x gaxeta</h3>
+<p>A <strong>gaxeta</strong> é um cordão comprimido em volta do eixo; ela precisa <strong>gotejar um pouquinho</strong> para se lubrificar e resfriar. Isso é aceitável para água, inaceitável para hidrocarboneto ou produto tóxico. O <strong>selo mecânico</strong> substitui isso por duas faces planas polidas, uma girando contra a outra, com vazamento praticamente nulo. Daí a API 682 exigir selo (e planos de selagem específicos) em serviços perigosos.</p>
+<hr>
+<h2 id='d1-11-manutenção-e-confiabilidade-números-que-decidem-política'>11. Manutenção e Confiabilidade — números que decidem política</h2>
+<h3 id='d1-mtbf-mttr-e-disponibilidade'>MTBF, MTTR e disponibilidade</h3>
+<ul><li><strong>MTBF</strong> — tempo médio <strong>entre</strong> falhas (o quanto o equipamento é confiável);</li><li><strong>MTTR</strong> — tempo médio de <strong>reparo</strong> (o quanto a manutenção é ágil);</li><li><strong>Disponibilidade</strong> = MTBF/(MTBF + MTTR) — a fração do tempo em que o equipamento está apto a funcionar.</li></ul>
+<p>Repare que dá para melhorar a disponibilidade por dois caminhos independentes: fazer o equipamento falhar menos <strong>ou</strong> consertá-lo mais rápido (sobressalente em estoque, procedimento pronto, equipe treinada). Frequentemente o segundo é bem mais barato.</p>
+<p>E há o resultado que espanta todo mundo: com taxa de falha constante, R(t) = e^(−t/MTBF). Substituindo t = MTBF, dá <strong>e⁻¹ = 36,8 %</strong>. Ou seja, um equipamento tem só 37 % de chance de chegar ao próprio MTBF sem falhar. MTBF <strong>não é</strong> &quot;o tempo até falhar&quot; — é uma média que embute muitas falhas precoces.</p>
+<h3 id='d1-a-curva-da-banheira-e-a-política-de-manutenção'>A curva da banheira e a política de manutenção</h3>
+<p>A curva tem três fases, e a lição está em como cada uma responde à manutenção:</p>
+<ol><li><strong>Mortalidade infantil</strong> (taxa de falhas <strong>decrescente</strong>): defeitos de fabricação, montagem errada, comissionamento ruim. Trocar a peça por uma nova aqui <strong>piora</strong> — a peça nova volta ao início da curva.</li><li><strong>Vida útil</strong> (taxa <strong>constante</strong>): falhas aleatórias. Este é o ponto-chave: se a falha é aleatória, <strong>trocar por tempo não reduz a chance de falhar</strong>. A peça nova tem exatamente a mesma taxa da usada. Manutenção preventiva por calendário aqui é dinheiro jogado fora (e ainda reintroduz mortalidade infantil).</li><li><strong>Desgaste</strong> (taxa <strong>crescente</strong>): agora sim, existe uma idade a partir da qual a falha fica provável, e substituir programadamente compensa.</li></ol>
+<p>Foi essa constatação — a maioria dos componentes complexos vive na fase 2 — que fez nascer a <strong>RCM</strong> e empurrou a indústria da manutenção por calendário para a <strong>preditiva por condição</strong> (vibração, termografia, análise de óleo).</p>
+<h3 id='d1-vibração-cada-defeito-tem-sua-assinatura'>Vibração: cada defeito tem sua assinatura</h3>
+<p>Uma máquina rotativa vibra em frequências que são múltiplas da rotação. Isso permite diagnosticar sem abrir:</p>
+<ul><li><strong>1 × RPM, radial</strong> — desbalanceamento. O rotor tem uma massa fora do centro, que gera força centrífuga uma vez por volta.</li><li><strong>2 × RPM, com componente axial forte</strong> — desalinhamento. Cada volta, o acoplamento é forçado duas vezes (uma para cada lado).</li><li><strong>Harmônicos múltiplos (1×, 2×, 3×...) e 0,5×</strong> — folga mecânica.</li><li><strong>Frequências altas e não múltiplas da rotação</strong> — rolamento. Elas nascem da geometria interna (quantidade de esferas, diâmetros) e por isso não são múltiplos inteiros da rotação. Detectam-se por técnica de envelope.</li><li><strong>Ruído aleatório de banda larga em bomba</strong> — cavitação.</li></ul>
+<hr>
+<h2 id='d1-12-e-13-blocos-de-aprofundamento'>12 e 13. Blocos de aprofundamento</h2>
+<p>Os blocos 12 (vasos e caldeiras) e 13 (máquinas de fluxo) <strong>não trazem física nova</strong> — aplicam o que está nas seções 7 e 9 acima a situações de campo. Três acréscimos conceituais valem destaque:</p>
+<p><strong>Caldeira e incrustação.</strong> Um depósito de 1 mm nas paredes do tubo é um isolante térmico. Como o calor da fornalha continua chegando na mesma intensidade, o metal do tubo — que antes era resfriado pela água — passa a esquentar. Chega a temperaturas em que o aço perde resistência e sofre <strong>fluência</strong>, e o tubo estufa e rompe. Ou seja: o problema da incrustação não é &quot;trocar menos calor&quot;, é <strong>queimar o tubo</strong>.</p>
+<p><strong>Pressão externa (vácuo).</strong> Vaso sob pressão interna falha por <strong>resistência</strong> (rompe). Sob pressão <strong>externa</strong>, falha por <strong>instabilidade</strong> — amassa, como uma lata de refrigerante vazia que você aperta. E instabilidade se combate com <strong>geometria</strong>, não com espessura: por isso se soldam anéis enrijecedores, que reduzem o comprimento livre da casca. É exatamente o mesmo raciocínio da flambagem de coluna (seção 1).</p>
+<p><strong>Compressão em estágios.</strong> Comprimir aquece o gás. Quanto mais alta a razão de compressão, mais quente sai — e a temperatura de descarga é limitada pelo óleo lubrificante (que carboniza e pode até incendiar). Resfriar entre estágios resolve duas coisas de uma vez: <strong>economiza trabalho</strong> (aproxima o processo do isotérmico) e, principalmente, <strong>mantém a temperatura sob controle</strong>.</p>
+<hr>
+<h2 id='d1-14-tubulações-o-vocabulário-que-se-cobra'>14. Tubulações — o vocabulário que se cobra</h2>
+<p><strong>NPS e Schedule.</strong> O &quot;diâmetro nominal&quot; de um tubo não é medida real de nada: é uma etiqueta. O que é fixo para cada NPS é o <strong>diâmetro externo</strong> — e isso existe para que o mesmo flange, a mesma curva e a mesma máquina de bisel sirvam em qualquer espessura. O <strong>Schedule</strong> define a espessura da parede: quanto maior o Schedule, mais grossa a parede e <strong>menor o diâmetro interno</strong>, com o externo intacto.</p>
+<p><strong>Classes de flange (150#, 300#, 600#...).</strong> A classe não é uma pressão em si, é uma <strong>família de dimensões</strong>. Cada classe tem uma tabela de pressão admissível que <strong>cai conforme a temperatura sobe</strong>, porque a resistência do aço cai. Um flange 150# em aço A105 aguenta cerca de 19,6 bar a 38 °C, e bem menos a 400 °C.</p>
+<p><strong>As normas B31.</strong> Basta memorizar por destino: <strong>B31.1</strong> utilidades e vapor; <strong>B31.3</strong> dentro da planta de processo; <strong>B31.4</strong> dutos de <strong>líquido</strong>; <strong>B31.8</strong> dutos de <strong>gás</strong>. Para Transpetro, B31.4 e B31.8 são as que mais importam.</p>
+<hr>
+<h2 id='d1-15-sms-a-lógica-das-camadas'>15. SMS — a lógica das camadas</h2>
+<p>Toda a segurança de processo moderna se organiza como <strong>camadas de cebola</strong> em torno do perigo. Da mais interna para a mais externa:</p>
+<ol><li><strong>Projeto inerentemente seguro</strong> — não ter o perigo (menos inventário, produto menos tóxico, pressão menor). A única camada que não falha, porque não existe nada para falhar.</li><li><strong>Controle básico (BPCS)</strong> — o controlador mantém o processo na faixa normal.</li><li><strong>Alarme + ação do operador</strong>.</li><li><strong>Sistema instrumentado de segurança (SIS)</strong> — o intertravamento que para tudo sozinho. É aqui que entra o <strong>SIL</strong>, que é apenas a medida de quão confiável essa camada precisa ser.</li><li><strong>Alívio e despressurização</strong> — PSV e blowdown, que aceitam que o desvio ocorreu e protegem o equipamento mandando o fluido para a tocha.</li><li><strong>Contenção física</strong> — diques, bacias, paredes corta-fogo.</li><li><strong>Resposta a emergência</strong> — brigada, plano de evacuação.</li></ol>
+<p>Note a direção: as camadas de 1 a 4 <strong>previnem</strong>; da 5 em diante apenas <strong>mitigam</strong> — o acidente já aconteceu, resta reduzir o estrago. E quanto mais interna a camada, mais barata e mais eficaz. É por isso que a resposta &quot;correta&quot; em prova quase sempre é a camada mais interna disponível, e por isso EPI é sempre <strong>o último</strong> recurso da hierarquia de controle.</p>
+<hr>
+<h2 id='d1-16-inglês-técnico-estratégia-não-fluência'>16. Inglês Técnico — estratégia, não fluência</h2>
+<p>A prova não cobra conversação: cobra <strong>interpretação de texto técnico</strong>. Três orientações que valem mais que estudar gramática:</p>
+<ol><li><strong>A resposta está no texto.</strong> A alternativa correta quase sempre é uma paráfrase de uma frase específica. Localize a frase e compare palavra por palavra. Alternativas que trazem informação verdadeira <strong>mas ausente do texto</strong> são a armadilha clássica.</li><li><strong>Domine os modais das normas.</strong> <code>shall</code> = obrigatório, <code>should</code> = recomendado, <code>may</code> = permitido, <code>can</code> = capacidade. Isso aparece em prova e no trabalho.</li><li><strong>Vocabulário de equipamento vale mais que gramática.</strong> Vale decorar em blocos: <em>pump</em> (bomba), <em>shaft</em> (eixo), <em>bearing</em> (mancal/rolamento), <em>gasket</em> (junta), <em>packing</em> (gaxeta), <em>seal</em> (selo), <em>impeller</em> (rotor), <em>pipe/piping</em> (tubo/tubulação), <em>elbow</em> (curva), <em>tee</em> (tê), <em>valve</em> (válvula), <em>weld</em> (solda), <em>leak</em> (vazamento), <em>crack</em> (trinca), <em>pitting</em> (corrosão por pites), <em>wear</em> (desgaste), <em>shutdown</em> (parada), <em>start-up</em> (partida), <em>overhaul</em> (revisão geral), <em>thickness</em> (espessura), <em>flow rate</em> (vazão), <em>pressure vessel</em> (vaso de pressão).</li></ol>
+<hr>
+<h2 id='d1-como-usar-este-guia'>Como usar este guia</h2>
+<ol><li>Leia a seção do tema <strong>antes</strong> de responder o bloco correspondente no quiz.</li><li>Responda o bloco. Nos erros, volte ao trecho da seção que trata daquele ponto.</li><li>Refaça o bloco alguns dias depois usando o botão &quot;Refazer meus erros&quot; do quiz.</li></ol>
+<p>E, sempre que uma questão continuar sem fazer sentido mesmo depois disso, <strong>anote o número dela</strong> — é exatamente esse tipo de dúvida pontual que vale trazer para detalhamento individual.</p></section>
+<section class='doc' id='d2'><h1 id='d2-banco-de-questões-engenharia-mecânica'>Banco de Questões — Engenharia Mecânica</h1>
+<h2 id='d2-petrobras-transpetro-conhecimentos-específicos-estilo-cesgranrio'>Petrobras / Transpetro — Conhecimentos Específicos (estilo Cesgranrio)</h2>
+<blockquote><strong>Como usar:</strong> cada bloco tem 5 questões seguidas do gabarito comentado. Tente resolver o bloco inteiro antes de olhar as respostas. Anote os erros por tema — a banca repete muito os mesmos assuntos (vasos de pressão, bombas, soldagem, materiais e manutenção).</blockquote>
+<p><strong>Índice</strong></p>
+<ol><li><a href="#1-resistência-dos-materiais">Resistência dos Materiais</a></li><li><a href="#2-mecânica-dos-fluidos">Mecânica dos Fluidos</a></li><li><a href="#3-termodinâmica-e-ciclos">Termodinâmica e Ciclos</a></li><li><a href="#4-transferência-de-calor-e-trocadores">Transferência de Calor e Trocadores</a></li><li><a href="#5-materiais-e-tratamentos-térmicos">Materiais e Tratamentos Térmicos</a></li><li><a href="#6-soldagem-e-ensaios-não-destrutivos">Soldagem e Ensaios Não Destrutivos</a></li><li><a href="#7-vasos-de-pressão-caldeiras-e-nr-13">Vasos de Pressão, Caldeiras e NR-13</a></li><li><a href="#8-tubulações-válvulas-e-corrosão">Tubulações, Válvulas e Corrosão</a></li><li><a href="#9-máquinas-de-fluxo">Máquinas de Fluxo (Bombas, Compressores, Turbinas)</a></li><li><a href="#10-elementos-de-máquinas-e-lubrificação">Elementos de Máquinas e Lubrificação</a></li><li><a href="#11-manutenção-confiabilidade-e-vibração">Manutenção, Confiabilidade e Vibração</a></li></ol>
+<hr>
+<h2 id='d2-1-resistência-dos-materiais'>1. Resistência dos Materiais</h2>
+<p><strong>Q1.</strong> Uma coluna de aço bi-rotulada tem comprimento de 2 m, módulo de elasticidade E = 200 GPa e momento de inércia mínimo I = 2 × 10⁻⁶ m⁴. A carga crítica de flambagem de Euler, em kN, vale aproximadamente:</p>
+<ul class='alts'><li>(A) 247</li><li>(B) 493</li><li>(C) 987</li><li>(D) 1974</li><li>(E) 3948</li></ul>
+<p><strong>Q2.</strong> Um eixo maciço de 50 mm de diâmetro transmite um torque de 1.000 N·m. A máxima tensão de cisalhamento na seção, em MPa, é aproximadamente:</p>
+<ul class='alts'><li>(A) 20,4</li><li>(B) 32,6</li><li>(C) 40,7</li><li>(D) 81,5</li><li>(E) 163,0</li></ul>
+<p><strong>Q3.</strong> Um vaso cilíndrico de parede fina tem diâmetro interno de 2.000 mm, espessura de 20 mm e opera a 2 MPa. As tensões circunferencial e longitudinal, em MPa, valem respectivamente:</p>
+<ul class='alts'><li>(A) 50 e 100</li><li>(B) 100 e 50</li><li>(C) 100 e 100</li><li>(D) 200 e 100</li><li>(E) 25 e 50</li></ul>
+<p><strong>Q4.</strong> Sobre os critérios de falha para materiais dúcteis, é correto afirmar que:</p>
+<ul class='alts'><li>(A) o critério de Rankine (máxima tensão normal) é o mais indicado para aços estruturais</li><li>(B) o critério de Tresca é menos conservador que o de von Mises</li><li>(C) o critério de von Mises baseia-se na energia de distorção e, no estado plano, resulta em uma elipse</li><li>(D) para cisalhamento puro, Tresca e von Mises fornecem exatamente o mesmo limite</li><li>(E) o critério de Mohr-Coulomb é o adotado como padrão para materiais dúcteis isotrópicos</li></ul>
+<p><strong>Q5.</strong> No projeto à fadiga de um componente sob tensão média não nula, o critério de Goodman modificado relaciona:</p>
+<ul class='alts'><li>(A) a tensão alternada com o limite de escoamento apenas</li><li>(B) a tensão alternada com o limite de resistência à fadiga e a tensão média com o limite de resistência à tração</li><li>(C) a tensão máxima com a tensão de ruptura em cisalhamento</li><li>(D) o número de ciclos com a temperatura de operação</li><li>(E) a tenacidade à fratura com o tamanho crítico de trinca</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 1</summary>
+<p><strong>Q1 — (C).</strong> P_cr = π²EI/L_e². Bi-rotulada ⇒ L_e = L = 2 m. π² × 200×10⁹ × 2×10⁻⁶ = 3,948×10⁶; dividindo por 4 ⇒ <strong>987 kN</strong>. <em>Atenção aos coeficientes de flambagem: bi-rotulada L_e = L; engastada-livre L_e = 2L; bi-engastada L_e = 0,5L; engastada-rotulada L_e ≈ 0,7L.</em></p>
+<p><strong>Q2 — (C).</strong> τ_máx = 16T/(πd³) = 16 × 1.000 / (π × 0,05³) = 16.000/3,927×10⁻⁴ ≈ <strong>40,7 MPa</strong>.</p>
+<p><strong>Q3 — (B).</strong> σ_circunferencial (hoop) = pD/2t = 2 × 2.000/(2 × 20) = 100 MPa. σ_longitudinal = pD/4t = 50 MPa. A circunferencial é o <strong>dobro</strong> da longitudinal — por isso o costado de um vaso tende a romper com trinca longitudinal.</p>
+<p><strong>Q4 — (C).</strong> von Mises = energia de distorção; no plano σ1–σ2 é uma elipse, e Tresca é o hexágono <strong>inscrito</strong> nessa elipse ⇒ Tresca é <strong>mais conservador</strong>. Em cisalhamento puro, Tresca dá τ_esc = 0,5·S_y e von Mises dá 0,577·S_y (diferença máxima entre os dois critérios).</p>
+<p><strong>Q5 — (B).</strong> Reta de Goodman: σ_a/S_e + σ_m/S_ut = 1/n. Soderberg troca S_ut por S_y (mais conservador); Gerber usa parábola (menos conservador).</p>
+</details>
+<hr>
+<h2 id='d2-2-mecânica-dos-fluidos'>2. Mecânica dos Fluidos</h2>
+<p><strong>Q6.</strong> Água (ν = 1×10⁻⁶ m²/s) escoa a 2 m/s em tubo de 50 mm de diâmetro interno. O número de Reynolds e o regime são:</p>
+<ul class='alts'><li>(A) 1×10⁴ — laminar</li><li>(B) 1×10⁵ — turbulento</li><li>(C) 1×10⁵ — laminar</li><li>(D) 2×10³ — transição</li><li>(E) 1×10⁶ — turbulento</li></ul>
+<p><strong>Q7.</strong> Sobre a perda de carga distribuída calculada pela equação de Darcy-Weisbach, h_f = f·(L/D)·(V²/2g), é correto afirmar:</p>
+<ul class='alts'><li>(A) no regime laminar, f depende apenas da rugosidade relativa</li><li>(B) no regime turbulento plenamente desenvolvido (rugoso), f independe do número de Reynolds</li><li>(C) f é sempre igual a 64/Re</li><li>(D) a perda de carga é inversamente proporcional ao comprimento do trecho</li><li>(E) o diagrama de Moody relaciona f exclusivamente com a viscosidade</li></ul>
+<p><strong>Q8.</strong> Uma bomba succiona água a 25 °C (p_v ≈ 3,2 kPa) de um reservatório aberto situado 3 m <strong>abaixo</strong> do seu eixo. A perda de carga na sucção é de 1,5 m e a pressão atmosférica equivale a 10,33 m.c.a. O NPSH disponível, em metros, é aproximadamente:</p>
+<ul class='alts'><li>(A) 3,5</li><li>(B) 4,8</li><li>(C) 5,5</li><li>(D) 7,0</li><li>(E) 8,8</li></ul>
+<p><strong>Q9.</strong> O fenômeno do golpe de aríete em uma linha de líquido:</p>
+<ul class='alts'><li>(A) só ocorre em escoamento laminar</li><li>(B) é agravado pelo fechamento lento de válvulas</li><li>(C) tem sua sobrepressão estimada por Δp = ρ·c·ΔV, sendo c a celeridade da onda</li><li>(D) é eliminado com o aumento do diâmetro da tubulação</li><li>(E) independe do módulo de elasticidade do material do tubo</li></ul>
+<p><strong>Q10.</strong> Em relação à equação de Bernoulli, sua aplicação exige que o escoamento seja:</p>
+<ul class='alts'><li>(A) permanente, incompressível, sem atrito e ao longo de uma mesma linha de corrente</li><li>(B) transiente, compressível e rotacional</li><li>(C) permanente e com troca de calor com o meio</li><li>(D) turbulento, com fluido não newtoniano</li><li>(E) permanente, com viscosidade elevada e alta perda de carga</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 2</summary>
+<p><strong>Q6 — (B).</strong> Re = V·D/ν = 2 × 0,05 / 1×10⁻⁶ = <strong>1×10⁵</strong>. Para tubos: Re &lt; 2.000 laminar; 2.000–4.000 transição; &gt; 4.000 turbulento.</p>
+<p><strong>Q7 — (B).</strong> Laminar: f = 64/Re (independe da rugosidade). Turbulento rugoso (&quot;zona de turbulência completa&quot;): as curvas do Moody ficam horizontais, f = f(ε/D) apenas. h_f é <strong>diretamente</strong> proporcional a L.</p>
+<p><strong>Q8 — (C).</strong> NPSH_d = (p_atm − p_v)/γ − h_geo(sucção negativa) − h_f = 10,33 − 0,32 − 3,0 − 1,5 ≈ <strong>5,5 m</strong>. Regra prática de projeto: NPSH_d ≥ NPSH_r + 0,5 m (ou margem de 1,1×). Se NPSH_d &lt; NPSH_r ⇒ <strong>cavitação</strong>.</p>
+<p><strong>Q9 — (C).</strong> Fórmula de Joukowsky. O fechamento <strong>rápido</strong> (menor que o tempo de retorno da onda, 2L/c) é o caso crítico. A celeridade depende do módulo de elasticidade do fluido <strong>e</strong> do tubo — tubos mais flexíveis reduzem c e a sobrepressão.</p>
+<p><strong>Q10 — (A).</strong> Bernoulli é a conservação de energia mecânica para fluido ideal, incompressível, em regime permanente, sem atrito, ao longo de uma linha de corrente.</p>
+</details>
+<hr>
+<h2 id='d2-3-termodinâmica-e-ciclos'>3. Termodinâmica e Ciclos</h2>
+<p><strong>Q11.</strong> Uma máquina térmica opera entre 527 °C e 27 °C. O rendimento máximo teórico é:</p>
+<ul class='alts'><li>(A) 37,5 %</li><li>(B) 50,0 %</li><li>(C) 62,5 %</li><li>(D) 75,0 %</li><li>(E) 94,9 %</li></ul>
+<p><strong>Q12.</strong> Um ciclo de refrigeração ideal opera entre −3 °C e 27 °C. O COP de Carnot é:</p>
+<ul class='alts'><li>(A) 3</li><li>(B) 6</li><li>(C) 9</li><li>(D) 10</li><li>(E) 12</li></ul>
+<p><strong>Q13.</strong> No ciclo Rankine com reaquecimento, o principal objetivo do reaquecimento é:</p>
+<ul class='alts'><li>(A) reduzir a pressão de condensação</li><li>(B) elevar o título do vapor na saída da turbina, reduzindo a erosão das palhetas</li><li>(C) diminuir o trabalho da bomba</li><li>(D) eliminar a necessidade do condensador</li><li>(E) aumentar a vazão mássica sem alterar a potência</li></ul>
+<p><strong>Q14.</strong> No ciclo Brayton de uma turbina a gás, o uso de um regenerador é vantajoso quando:</p>
+<ul class='alts'><li>(A) a razão de pressão é muito alta</li><li>(B) a temperatura dos gases de exaustão é <strong>maior</strong> que a do ar na saída do compressor</li><li>(C) o compressor opera com resfriamento intermediário obrigatório</li><li>(D) o ciclo é fechado e opera com vapor d&#x27;água</li><li>(E) a turbina opera em carga parcial abaixo de 20 %</li></ul>
+<p><strong>Q15.</strong> A Segunda Lei da Termodinâmica, no enunciado de Kelvin-Planck, estabelece que é impossível:</p>
+<ul class='alts'><li>(A) transferir calor de um corpo frio para um quente</li><li>(B) construir uma máquina que opere em ciclo e converta integralmente calor em trabalho</li><li>(C) a entropia de um sistema isolado diminuir localmente</li><li>(D) atingir o zero absoluto em número finito de etapas</li><li>(E) haver processos reversíveis na natureza</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 3</summary>
+<p><strong>Q11 — (C).</strong> η = 1 − T_f/T_q com <strong>temperaturas absolutas</strong>: 1 − 300/800 = <strong>0,625</strong>. Erro clássico: usar °C.</p>
+<p><strong>Q12 — (C).</strong> COP_ref = T_f/(T_q − T_f) = 270/(300 − 270) = <strong>9</strong>. Para bomba de calor, COP_BC = T_q/(T_q − T_f) = COP_ref + 1 = 10.</p>
+<p><strong>Q13 — (B).</strong> O reaquecimento expande o vapor em dois estágios, mantendo o título acima de ~0,88–0,90 na exaustão. Ganho de rendimento é secundário; o motivo dominante é proteger as palhetas do último estágio.</p>
+<p><strong>Q14 — (B).</strong> O regenerador aquece o ar comprimido com os gases de escape. Isso só faz sentido se T_escape &gt; T_saída do compressor — ou seja, em <strong>razões de pressão baixas</strong>. Com razão de pressão alta, o regenerador passa a prejudicar o ciclo.</p>
+<p><strong>Q15 — (B).</strong> Kelvin-Planck ⇒ nenhuma máquina térmica tem rendimento 100 %; Clausius ⇒ calor não flui espontaneamente do frio para o quente (a alternativa A está errada porque <em>com trabalho externo</em> isso ocorre — é o refrigerador).</p>
+</details>
+<hr>
+<h2 id='d2-4-transferência-de-calor-e-trocadores'>4. Transferência de Calor e Trocadores</h2>
+<p><strong>Q16.</strong> Em um trocador de calor, o fluido quente entra a 100 °C e sai a 60 °C; o frio entra a 20 °C e sai a 50 °C, em <strong>contracorrente</strong>. A MLDT (LMTD), em °C, é aproximadamente:</p>
+<ul class='alts'><li>(A) 30,0</li><li>(B) 40,0</li><li>(C) 44,8</li><li>(D) 45,0</li><li>(E) 50,0</li></ul>
+<p><strong>Q17.</strong> Sobre os mecanismos de transferência de calor, é correto afirmar:</p>
+<ul class='alts'><li>(A) a condução em regime permanente numa parede plana é proporcional à espessura</li><li>(B) o número de Nusselt representa a razão entre transferência convectiva e condutiva no fluido</li><li>(C) a radiação depende linearmente da temperatura absoluta</li><li>(D) o número de Prandtl relaciona forças de inércia e viscosas</li><li>(E) na convecção natural, o número de Reynolds é o parâmetro dominante</li></ul>
+<p><strong>Q18.</strong> O fator de incrustação (fouling factor) em um trocador de calor casco e tubos:</p>
+<ul class='alts'><li>(A) aumenta o coeficiente global de troca U</li><li>(B) é uma resistência térmica adicional que reduz U ao longo da campanha</li><li>(C) é considerado apenas em trocadores de placas</li><li>(D) só ocorre no lado do casco</li><li>(E) é desprezível em serviços com água de resfriamento</li></ul>
+<p><strong>Q19.</strong> Em um trocador casco e tubos, as chicanas (baffles) do casco têm como função principal:</p>
+<ul class='alts'><li>(A) sustentar o espelho fixo</li><li>(B) direcionar o escoamento transversalmente aos tubos, aumentando a turbulência e o coeficiente de película, além de suportar os tubos</li><li>(C) reduzir a perda de carga do lado do casco</li><li>(D) permitir a expansão térmica diferencial entre casco e tubos</li><li>(E) filtrar particulados do fluido do casco</li></ul>
+<p><strong>Q20.</strong> O método ε-NUT (efetividade–número de unidades de transferência) é preferível à MLDT quando:</p>
+<ul class='alts'><li>(A) todas as quatro temperaturas terminais são conhecidas</li><li>(B) as temperaturas de saída são incógnitas (problema de simulação/avaliação)</li><li>(C) o trocador opera em contracorrente pura</li><li>(D) o fluido sofre mudança de fase</li><li>(E) o fator de correção F é igual a 1</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 4</summary>
+<p><strong>Q16 — (C).</strong> Contracorrente: ΔT₁ = 100 − 50 = 50 °C; ΔT₂ = 60 − 20 = 40 °C. MLDT = (50 − 40)/ln(50/40) = 10/0,2231 ≈ <strong>44,8 °C</strong>. Em correntes paralelas seria ΔT₁ = 80 e ΔT₂ = 10 ⇒ MLDT ≈ 33,7 °C (contracorrente é sempre mais eficiente).</p>
+<p><strong>Q17 — (B).</strong> Nu = hL/k. Condução: q = kAΔT/L ⇒ <strong>inversamente</strong> proporcional à espessura. Radiação ∝ T⁴. Pr = ν/α (difusividade de quantidade de movimento / térmica). Convecção natural ⇒ Grashof/Rayleigh.</p>
+<p><strong>Q18 — (B).</strong> R_f entra em série no cálculo de 1/U. É o motivo de se projetar área &quot;excedente&quot; (over-surface) e de se programar limpeza química/hidrojato.</p>
+<p><strong>Q19 — (B).</strong> Baffles = turbulência + suporte dos tubos (evitam vibração induzida por escoamento). Eles <strong>aumentam</strong> a perda de carga no casco. Quem absorve dilatação diferencial é a junta de expansão do casco ou o cabeçote flutuante / tubo em U (TEMA tipos S, T, U).</p>
+<p><strong>Q20 — (B).</strong> MLDT exige as quatro temperaturas; ε-NUT resolve diretamente quando só se conhecem as entradas e as capacidades térmicas (C_min, C_max).</p>
+</details>
+<hr>
+<h2 id='d2-5-materiais-e-tratamentos-térmicos'>5. Materiais e Tratamentos Térmicos</h2>
+<p><strong>Q21.</strong> No diagrama Fe-C, a reação eutetoide ocorre a 727 °C com 0,77 % de C e produz:</p>
+<ul class='alts'><li>(A) ledeburita</li><li>(B) perlita (ferrita + cementita lamelar)</li><li>(C) martensita</li><li>(D) bainita</li><li>(E) austenita retida</li></ul>
+<p><strong>Q22.</strong> O tratamento térmico de <strong>têmpera</strong> seguido de <strong>revenido</strong> em um aço carbono tem por objetivo:</p>
+<ul class='alts'><li>(A) obter martensita e, em seguida, aliviar tensões e recuperar tenacidade com pequena perda de dureza</li><li>(B) produzir uma estrutura totalmente ferrítica de baixa dureza</li><li>(C) aumentar simultaneamente dureza e ductilidade ao máximo</li><li>(D) refinar o grão por deformação plástica a frio</li><li>(E) provocar precipitação de carbonetos de cromo nos contornos de grão</li></ul>
+<p><strong>Q23.</strong> A sensitização de aços inoxidáveis austeníticos (tipo AISI 304):</p>
+<ul class='alts'><li>(A) ocorre no resfriamento rápido a partir de 1.050 °C</li><li>(B) resulta da precipitação de carbonetos de cromo (Cr₂₃C₆) nos contornos de grão na faixa de ~425 a 815 °C, empobrecendo o Cr adjacente e favorecendo corrosão intergranular</li><li>(C) é evitada aumentando-se o teor de carbono</li><li>(D) só ocorre em aços ferríticos</li><li>(E) melhora a resistência à corrosão sob tensão</li></ul>
+<p><strong>Q24.</strong> A corrosão sob tensão (CST) em aços inoxidáveis austeníticos é tipicamente associada a:</p>
+<ul class='alts'><li>(A) presença de íons cloreto, tensões de tração e temperatura elevada</li><li>(B) meio alcalino a temperatura ambiente, sem tensões</li><li>(C) atmosfera inerte e tensões compressivas</li><li>(D) presença de níquel acima de 30 %</li><li>(E) exposição a vácuo</li></ul>
+<p><strong>Q25.</strong> O carbono equivalente (CE) pela fórmula do IIW é usado para avaliar:</p>
+<ul class='alts'><li>(A) a resistência à fluência do material</li><li>(B) a soldabilidade e a tendência à formação de trincas a frio, orientando o pré-aquecimento</li><li>(C) o limite de escoamento a quente</li><li>(D) a condutividade térmica da junta</li><li>(E) a taxa de deposição do eletrodo</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 5</summary>
+<p><strong>Q21 — (B).</strong> Eutetoide: austenita (0,77 %C, 727 °C) → <strong>perlita</strong>. Não confundir com a reação <strong>eutética</strong> a 1.147 °C e 4,3 %C, que gera <strong>ledeburita</strong>.</p>
+<p><strong>Q22 — (A).</strong> Têmpera = austenitização + resfriamento rápido ⇒ martensita (TCC, muito dura e frágil). Revenido = reaquecimento controlado ⇒ alívio de tensões, ganho de tenacidade, ligeira queda de dureza. Cuidado com a <strong>fragilidade de revenido</strong> (faixas ~250–400 °C e 450–600 °C em aços ligados).</p>
+<p><strong>Q23 — (B).</strong> Soluções: usar grau <strong>L</strong> (baixo carbono: 304L/316L), graus <strong>estabilizados</strong> com Ti ou Nb (321/347), ou solubilização a ~1.050 °C com resfriamento rápido.</p>
+<p><strong>Q24 — (A).</strong> O trio clássico da CST: <strong>material suscetível + meio específico (cloretos) + tensão de tração</strong>. Em meio com H₂S entra a fissuração por hidrogênio/sulfetos (SSC), regida pela <strong>NACE MR0175 / ISO 15156</strong>.</p>
+<p><strong>Q25 — (B).</strong> CE_IIW = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15. CE &gt; 0,40–0,45 ⇒ exige pré-aquecimento e cuidados com hidrogênio difusível.</p>
+</details>
+<hr>
+<h2 id='d2-6-soldagem-e-ensaios-não-destrutivos'>6. Soldagem e Ensaios Não Destrutivos</h2>
+<p><strong>Q26.</strong> O pré-aquecimento na soldagem de aços de médio/alto carbono tem como função principal:</p>
+<ul class='alts'><li>(A) aumentar a taxa de resfriamento e a dureza da ZTA</li><li>(B) reduzir a velocidade de resfriamento, favorecer a difusão do hidrogênio e prevenir trinca a frio</li><li>(C) aumentar a diluição do metal de base</li><li>(D) substituir o tratamento térmico pós-soldagem em qualquer situação</li><li>(E) eliminar a necessidade de END</li></ul>
+<p><strong>Q27.</strong> Relacione corretamente processo e característica:</p>
+<ul class='alts'><li>(A) SMAW (eletrodo revestido) — exige gás de proteção externo</li><li>(B) GTAW (TIG) — eletrodo consumível de tungstênio</li><li>(C) GMAW (MIG/MAG) — eletrodo contínuo consumível com proteção gasosa</li><li>(D) SAW (arco submerso) — indicado para soldagem em posição sobrecabeça</li><li>(E) FCAW — não gera escória em nenhuma variante</li></ul>
+<p><strong>Q28.</strong> Um ensaio capaz de detectar descontinuidades <strong>volumétricas internas</strong>, como porosidade e inclusão de escória, com registro permanente em filme, é:</p>
+<ul class='alts'><li>(A) líquido penetrante</li><li>(B) partículas magnéticas</li><li>(C) radiografia (RX/gamagrafia)</li><li>(D) estanqueidade com bolhas</li><li>(E) inspeção visual</li></ul>
+<p><strong>Q29.</strong> Sobre o ensaio por líquido penetrante (LP), é correto afirmar que:</p>
+<ul class='alts'><li>(A) detecta apenas descontinuidades <strong>abertas à superfície</strong> e pode ser aplicado a materiais não ferromagnéticos</li><li>(B) detecta descontinuidades subsuperficiais em qualquer material</li><li>(C) exige que a peça seja ferromagnética</li><li>(D) substitui o ultrassom na avaliação de espessura remanescente</li><li>(E) é o método indicado para medir a profundidade de trincas</li></ul>
+<p><strong>Q30.</strong> A trinca a quente (solidificação) no cordão de solda está associada, principalmente, a:</p>
+<ul class='alts'><li>(A) hidrogênio difusível e martensita na ZTA</li><li>(B) segregação de elementos de baixo ponto de fusão (S e P) e formato desfavorável do cordão</li><li>(C) resfriamento lento demais</li><li>(D) uso de gás de proteção inerte</li><li>(E) excesso de pré-aquecimento</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 6</summary>
+<p><strong>Q26 — (B).</strong> Trinca a frio (retardada) exige quatro fatores: hidrogênio + microestrutura frágil (martensita) + tensão + temperatura baixa. O pré-aquecimento ataca dois deles. O <strong>TTPS</strong> (alívio de tensões) é complementar, não substituto.</p>
+<p><strong>Q27 — (C).</strong> SMAW gera a própria proteção pela decomposição do revestimento (não usa gás externo); no GTAW o tungstênio é <strong>não consumível</strong>; SAW é praticamente restrito às posições plana/horizontal (fluxo granular por gravidade) e é o processo de maior taxa de deposição para costuras longas; FCAW com fluxo rutílico gera escória.</p>
+<p><strong>Q28 — (C).</strong> Radiografia = volumétrico + registro permanente; é excelente para porosidade/inclusões, porém <strong>pouco sensível a trincas planares perpendiculares ao feixe</strong>. Para essas, o <strong>ultrassom</strong> (inclusive TOFD/phased array) é superior.</p>
+<p><strong>Q29 — (A).</strong> LP: superficial e aberto, aplicável a não porosos, ferrosos e não ferrosos (muito usado em inox e alumínio). <strong>Partículas magnéticas</strong> detectam superficial e <strong>sub</strong>superficial, mas só em materiais ferromagnéticos.</p>
+<p><strong>Q30 — (B).</strong> Trinca a quente ocorre ainda no estado pastoso, na linha de centro do cordão; favorecida por S, P, alta diluição e cordões com relação profundidade/largura elevada.</p>
+</details>
+<hr>
+<h2 id='d2-7-vasos-de-pressão-caldeiras-e-nr-13'>7. Vasos de Pressão, Caldeiras e NR-13</h2>
+<p><strong>Q31.</strong> Pelo ASME VIII Divisão 1, a espessura mínima do costado cilíndrico submetido a pressão interna (tensão circunferencial) é dada por t = P·R/(S·E − 0,6·P). Para P = 1,5 MPa, R = 1.000 mm, S = 138 MPa e E = 1,0, a espessura calculada (sem sobreespessura de corrosão) é aproximadamente:</p>
+<ul class='alts'><li>(A) 5,4 mm</li><li>(B) 8,2 mm</li><li>(C) 10,9 mm</li><li>(D) 15,0 mm</li><li>(E) 21,7 mm</li></ul>
+<p><strong>Q32.</strong> Segundo a NR-13, a classificação dos vasos de pressão em categorias (I a V) leva em conta:</p>
+<ul class='alts'><li>(A) apenas o volume do equipamento</li><li>(B) a classe do fluido (potencial de risco) e o produto P·V</li><li>(C) o material de fabricação e o ano de instalação</li><li>(D) o tipo de tampo e a posição de instalação</li><li>(E) a temperatura ambiente do local</li></ul>
+<p><strong>Q33.</strong> O PMTA (Pressão Máxima de Trabalho Admissível) de um vaso de pressão:</p>
+<ul class='alts'><li>(A) é a pressão de projeto acrescida de 50 %</li><li>(B) é a maior pressão compatível com o código de projeto, a espessura efetiva e a temperatura de operação, servindo de base para o ajuste dos dispositivos de segurança</li><li>(C) equivale sempre à pressão do teste hidrostático</li><li>(D) é definida livremente pelo operador da planta</li><li>(E) só se aplica a caldeiras</li></ul>
+<p><strong>Q34.</strong> O teste hidrostático em vasos de pressão é realizado com água, e não com ar comprimido, principalmente porque:</p>
+<ul class='alts'><li>(A) a água é mais barata</li><li>(B) o líquido é praticamente incompressível, armazenando pouca energia — uma ruptura não gera explosão</li><li>(C) o ar não permite detectar vazamentos</li><li>(D) a norma proíbe o uso de qualquer gás em qualquer circunstância</li><li>(E) a água aumenta a resistência mecânica do material</li></ul>
+<p><strong>Q35.</strong> Sobre os dispositivos de segurança de vasos e caldeiras:</p>
+<ul class='alts'><li>(A) o disco de ruptura é um dispositivo recloseável</li><li>(B) a válvula de segurança tem abertura proporcional e é usada em líquidos</li><li>(C) a válvula de segurança (safety valve) tem abertura rápida (&quot;pop&quot;) e é usada para gases e vapores; a de alívio (relief valve) abre proporcionalmente e é típica de líquidos</li><li>(D) os dispositivos devem ser ajustados acima da pressão de teste hidrostático</li><li>(E) o vaso pode operar sem dispositivo de segurança se houver supervisão contínua</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 7</summary>
+<p><strong>Q31 — (C).</strong> t = 1,5 × 1.000 / (138 × 1,0 − 0,6 × 1,5) = 1.500/137,1 ≈ <strong>10,9 mm</strong>. Some depois a sobreespessura de corrosão (c.a.) e arredonde para a chapa comercial. <em>E é a eficiência de junta soldada: 1,0 com radiografia total, 0,85 parcial, 0,70 sem radiografia (junta tipo 1).</em></p>
+<p><strong>Q32 — (B).</strong> Fluidos classe A (inflamáveis, tóxicos, H₂, hidrocarbonetos leves...), B, C (ar comprimido, N₂) e D (água/vapor). Cruzando o <strong>grupo de potencial de risco</strong> (função de P·V) com a classe do fluido, chega-se à <strong>categoria I a V</strong>, que define periodicidade de inspeção e qualificação do profissional habilitado.</p>
+<p><strong>Q33 — (B).</strong> PMTA é a referência para o set das válvulas de segurança. A pressão de <strong>teste hidrostático</strong> é maior (tipicamente 1,3 × PMTA corrigida pela relação de tensões admissíveis, no ASME VIII Div.1 atual).</p>
+<p><strong>Q34 — (B).</strong> Energia armazenada em gás comprimido é ordens de grandeza maior. Teste pneumático só é admitido em situações justificadas e com procedimento de segurança rigoroso.</p>
+<p><strong>Q35 — (C).</strong> Disco de ruptura é <strong>não recloseável</strong> (rompe e libera de forma definitiva); pode ser usado isolado ou em série com válvula de segurança em serviços corrosivos/com polimerização.</p>
+</details>
+<hr>
+<h2 id='d2-8-tubulações-válvulas-e-corrosão'>8. Tubulações, Válvulas e Corrosão</h2>
+<p><strong>Q36.</strong> Na análise de flexibilidade de tubulações segundo a ASME B31.3, o objetivo principal é:</p>
+<ul class='alts'><li>(A) garantir que a tubulação seja o mais rígida possível</li><li>(B) limitar as tensões secundárias devidas à expansão térmica e as cargas transmitidas aos bocais dos equipamentos</li><li>(C) dimensionar a espessura de parede à pressão interna</li><li>(D) definir o material do isolamento térmico</li><li>(E) selecionar o processo de soldagem</li></ul>
+<p><strong>Q37.</strong> A válvula mais adequada para <strong>regulagem/estrangulamento</strong> de vazão em uma linha de processo é a:</p>
+<ul class='alts'><li>(A) válvula gaveta</li><li>(B) válvula globo</li><li>(C) válvula de retenção tipo portinhola</li><li>(D) válvula de esfera com passagem plena</li><li>(E) válvula de segurança</li></ul>
+<p><strong>Q38.</strong> A proteção catódica por <strong>corrente impressa</strong> difere da por anodos galvânicos porque:</p>
+<ul class='alts'><li>(A) utiliza anodos de sacrifício de magnésio ou zinco</li><li>(B) emprega uma fonte externa de corrente contínua (retificador) com anodos inertes, permitindo maior alcance e controle do potencial</li><li>(C) não requer eletrólito</li><li>(D) é aplicável apenas a estruturas aéreas</li><li>(E) dispensa monitoramento de potencial</li></ul>
+<p><strong>Q39.</strong> No critério usual de proteção catódica de estruturas de aço enterradas, o potencial de proteção comumente adotado é de:</p>
+<ul class='alts'><li>(A) −850 mV em relação ao eletrodo de referência Cu/CuSO₄</li><li>(B) +850 mV em relação ao eletrodo de calomelano</li><li>(C) −250 mV em relação ao eletrodo de prata</li><li>(D) 0 mV em relação ao hidrogênio</li><li>(E) −1.500 mV em relação a Cu/CuSO₄, sem limite superior</li></ul>
+<p><strong>Q40.</strong> A corrosão galvânica entre dois metais acoplados é <strong>agravada</strong> quando:</p>
+<ul class='alts'><li>(A) a área do ânodo é grande e a do cátodo é pequena</li><li>(B) a área do ânodo é pequena e a do cátodo é grande</li><li>(C) os metais estão próximos na série galvânica</li><li>(D) não há eletrólito entre eles</li><li>(E) há isolamento elétrico entre os componentes</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 8</summary>
+<p><strong>Q36 — (B).</strong> Tensões de expansão térmica são <strong>secundárias</strong> (autolimitadas, governam fadiga por ciclos térmicos). Recursos típicos: liras, curvas, mudanças de direção, juntas de expansão. Os limites de carga em bocais de bombas seguem a <strong>API 610</strong> (e API 660/661 para trocadores).</p>
+<p><strong>Q37 — (B).</strong> Globo = regulagem (perda de carga alta). Gaveta e esfera = <strong>bloqueio</strong> (aberto/fechado; regular com gaveta parcialmente aberta causa erosão e vibração). Borboleta admite regulagem em serviços de baixa pressão/grandes diâmetros; agulha para regulagem fina de pequenas vazões.</p>
+<p><strong>Q38 — (B).</strong> Galvânico (sacrifício): simples, sem energia externa, corrente limitada, para estruturas pequenas ou bem revestidas. Corrente impressa: retificador + anodos inertes (grafite, Ti-MMO, Fe-Si), ideal para dutos longos.</p>
+<p><strong>Q39 — (A).</strong> Critério clássico dos <strong>−850 mV</strong> (ON) vs. Cu/CuSO₄, ou −950 mV em solos anaeróbios com bactérias redutoras de sulfato. Potenciais excessivamente negativos causam <strong>superproteção</strong>: desprendimento do revestimento e fragilização por hidrogênio.</p>
+<p><strong>Q40 — (B).</strong> Relação <strong>área desfavorável</strong>: cátodo grande + ânodo pequeno concentra a densidade de corrente anódica ⇒ perfuração rápida (ex.: parafuso de aço em chapa de cobre). Solução: isolar eletricamente (juntas isolantes/flange kit), revestir o cátodo, escolher metais próximos na série.</p>
+</details>
+<hr>
+<h2 id='d2-9-máquinas-de-fluxo'>9. Máquinas de Fluxo</h2>
+<p><strong>Q41.</strong> Segundo as leis de semelhança de bombas centrífugas, ao se aumentar a rotação em 10 % (mesmo rotor e fluido), a potência absorvida aumenta aproximadamente:</p>
+<ul class='alts'><li>(A) 10 %</li><li>(B) 21 %</li><li>(C) 33 %</li><li>(D) 46 %</li><li>(E) 100 %</li></ul>
+<p><strong>Q42.</strong> Sobre a associação de bombas centrífugas:</p>
+<ul class='alts'><li>(A) em série, as vazões se somam para a mesma altura manométrica</li><li>(B) em paralelo, as alturas manométricas se somam para a mesma vazão</li><li>(C) em série, as alturas manométricas se somam para a mesma vazão; em paralelo, as vazões se somam para a mesma altura</li><li>(D) a associação em paralelo é indicada para vencer grandes alturas</li><li>(E) associações mistas são proibidas pela API 610</li></ul>
+<p><strong>Q43.</strong> A cavitação em uma bomba centrífuga manifesta-se por:</p>
+<ul class='alts'><li>(A) aumento da altura manométrica e do rendimento</li><li>(B) ruído de &quot;cascalho&quot;, vibração, queda de vazão/pressão e erosão (pitting) na entrada do rotor</li><li>(C) elevação da temperatura do mancal apenas</li><li>(D) escoamento laminar no recalque</li><li>(E) aumento do NPSH requerido pela redução da vazão</li></ul>
+<p><strong>Q44.</strong> O fenômeno de <strong>surge</strong> (bombeamento) em compressores centrífugos:</p>
+<ul class='alts'><li>(A) ocorre em vazões <strong>elevadas</strong>, próximo ao stonewall</li><li>(B) ocorre em vazões <strong>reduzidas</strong>, quando o compressor não sustenta a pressão de descarga, causando reversão cíclica do escoamento; é combatido pelo sistema anti-surge (reciclo)</li><li>(C) é desejável para aumentar a eficiência</li><li>(D) só ocorre em compressores alternativos</li><li>(E) é resolvido fechando-se a válvula de sucção</li></ul>
+<p><strong>Q45.</strong> Para serviço de <strong>alta pressão diferencial e baixa vazão</strong>, com gás, o equipamento mais indicado é o compressor:</p>
+<ul class='alts'><li>(A) centrífugo de múltiplos estágios</li><li>(B) axial</li><li>(C) alternativo (de pistão)</li><li>(D) tipo ventilador</li><li>(E) ejetor a vapor de estágio único</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 9</summary>
+<p><strong>Q41 — (C).</strong> Leis de semelhança: Q ∝ N; H ∝ N²; P ∝ N³. (1,1)³ = 1,331 ⇒ <strong>≈ 33 %</strong>. Muito cobrado também para variação do diâmetro do rotor (mesma lógica com D).</p>
+<p><strong>Q42 — (C).</strong> Série ⇒ soma de <strong>alturas</strong> (pressão); paralelo ⇒ soma de <strong>vazões</strong>. Na prática, o ganho em paralelo é menor que o dobro porque o ponto de operação sobe na curva do sistema.</p>
+<p><strong>Q43 — (B).</strong> Causa: NPSH_d &lt; NPSH_r. Ações corretivas: elevar o nível de sucção, reduzir perdas na sucção, baixar a temperatura do líquido, reduzir a rotação ou usar indutor/rotor de dupla sucção.</p>
+<p><strong>Q44 — (B).</strong> Surge = limite <strong>esquerdo</strong> da curva (baixa vazão); <strong>stonewall/choke</strong> = limite direito (Mach 1 na garganta). Proteção: linha de reciclo com válvula anti-surge de ação rápida.</p>
+<p><strong>Q45 — (C).</strong> Alternativo: alta razão de compressão por estágio, vazão limitada, boa para gases de peso molecular variável. Centrífugo: grandes vazões, pressões moderadas por estágio. Axial: vazões muito grandes e baixa razão de compressão.</p>
+</details>
+<hr>
+<h2 id='d2-10-elementos-de-máquinas-e-lubrificação'>10. Elementos de Máquinas e Lubrificação</h2>
+<p><strong>Q46.</strong> A vida nominal de um rolamento é dada por L₁₀ = (C/P)^p × 10⁶ rotações. Para um rolamento <strong>de esferas</strong> com C = 50 kN e carga equivalente P = 5 kN, a vida L₁₀ é:</p>
+<ul class='alts'><li>(A) 10 × 10⁶ rotações</li><li>(B) 100 × 10⁶ rotações</li><li>(C) 1.000 × 10⁶ rotações</li><li>(D) 10.000 × 10⁶ rotações</li><li>(E) 50 × 10⁶ rotações</li></ul>
+<p><strong>Q47.</strong> Em um par de engrenagens cilíndricas de dentes retos engrenadas, é condição necessária que:</p>
+<ul class='alts'><li>(A) tenham o mesmo número de dentes</li><li>(B) tenham o mesmo módulo e o mesmo ângulo de pressão</li><li>(C) tenham o mesmo diâmetro primitivo</li><li>(D) girem no mesmo sentido</li><li>(E) tenham larguras de face iguais</li></ul>
+<p><strong>Q48.</strong> Na curva de Stribeck, o regime de lubrificação <strong>hidrodinâmico</strong> é caracterizado por:</p>
+<ul class='alts'><li>(A) contato metal-metal intenso e coeficiente de atrito máximo</li><li>(B) filme completo de óleo separando as superfícies, com atrito determinado pelo cisalhamento viscoso</li><li>(C) pressões de contato extremamente altas e deformação elástica das superfícies</li><li>(D) ausência total de lubrificante</li><li>(E) uso obrigatório de aditivos EP</li></ul>
+<p><strong>Q49.</strong> Comparando selo mecânico e engaxetamento (gaxeta) em bombas de processo:</p>
+<ul class='alts'><li>(A) a gaxeta não admite vazamento algum</li><li>(B) o selo mecânico praticamente elimina o vazamento, sendo obrigatório em serviços com produtos inflamáveis ou tóxicos, conforme API 682</li><li>(C) o selo mecânico exige aperto periódico da sobreposta</li><li>(D) a gaxeta dispensa refrigeração/lubrificação</li><li>(E) ambos apresentam o mesmo desempenho ambiental</li></ul>
+<p><strong>Q50.</strong> No sistema ISO de tolerâncias e ajustes, o ajuste H7/g6 caracteriza um ajuste:</p>
+<ul class='alts'><li>(A) com interferência</li><li>(B) com folga</li><li>(C) incerto</li><li>(D) forçado prensado</li><li>(E) de contração térmica</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 10</summary>
+<p><strong>Q46 — (C).</strong> p = 3 para esferas e 10/3 para rolos. (50/5)³ = 1.000 ⇒ <strong>1.000 × 10⁶ rotações</strong> (10⁹). Para converter em horas: L₁₀h = L₁₀ / (60 × n[rpm]).</p>
+<p><strong>Q47 — (B).</strong> Módulo m = d/z e ângulo de pressão (usualmente 20°) iguais. A relação de transmissão é i = z₂/z₁ = d₂/d₁ = n₁/n₂, e dentes retos externos giram em sentidos <strong>opostos</strong>.</p>
+<p><strong>Q48 — (B).</strong> Sequência da curva de Stribeck: limítrofe (boundary) → misto → hidrodinâmico. O mínimo de atrito fica na transição misto/hidrodinâmico. O regime <strong>elastohidrodinâmico (EHD)</strong> é o dos contatos concentrados (rolamentos, engrenagens).</p>
+<p><strong>Q49 — (B).</strong> A gaxeta trabalha com <strong>gotejamento controlado</strong> (necessário para lubrificar e resfriar) — inaceitável para produtos perigosos. A API 682 define arranjos 1/2/3 e planos de selagem (flush plans 11, 21, 52, 53, 54 etc.).</p>
+<p><strong>Q50 — (B).</strong> Sistema furo-base (H = furo base, afastamento inferior zero). Letras minúsculas de <strong>a até h</strong> ⇒ eixo menor que o furo ⇒ <strong>folga</strong>; de <strong>p a z</strong> ⇒ interferência; <strong>j, k, m, n</strong> ⇒ ajustes incertos.</p>
+</details>
+<hr>
+<h2 id='d2-11-manutenção-confiabilidade-e-vibração'>11. Manutenção, Confiabilidade e Vibração</h2>
+<p><strong>Q51.</strong> Um equipamento apresenta MTBF de 200 h e MTTR de 8 h. Sua disponibilidade inerente é aproximadamente:</p>
+<ul class='alts'><li>(A) 92,0 %</li><li>(B) 94,0 %</li><li>(C) 96,2 %</li><li>(D) 98,0 %</li><li>(E) 99,6 %</li></ul>
+<p><strong>Q52.</strong> Na curva da banheira, o período de <strong>vida útil</strong> é caracterizado por:</p>
+<ul class='alts'><li>(A) taxa de falhas decrescente, causada por defeitos de fabricação</li><li>(B) taxa de falhas aproximadamente constante, com falhas aleatórias, modelada pela distribuição exponencial (β ≈ 1 em Weibull)</li><li>(C) taxa de falhas crescente, por desgaste e fadiga</li><li>(D) ausência total de falhas</li><li>(E) falhas exclusivamente por erro de operação</li></ul>
+<p><strong>Q53.</strong> A manutenção <strong>preditiva</strong> distingue-se da preventiva por:</p>
+<ul class='alts'><li>(A) ser executada em intervalos fixos de tempo ou uso</li><li>(B) basear-se no monitoramento da condição do equipamento (vibração, termografia, análise de óleo, ultrassom), intervindo apenas quando há evidência de degradação</li><li>(C) ocorrer somente após a falha funcional</li><li>(D) dispensar planejamento e programação</li><li>(E) aplicar-se apenas a equipamentos elétricos</li></ul>
+<p><strong>Q54.</strong> Em análise de vibração de máquinas rotativas, um pico dominante na frequência de <strong>1× RPM</strong> na direção radial indica tipicamente:</p>
+<ul class='alts'><li>(A) desalinhamento paralelo</li><li>(B) desbalanceamento do rotor</li><li>(C) defeito na pista externa do rolamento</li><li>(D) cavitação</li><li>(E) folga estrutural (looseness) de terceira ordem</li></ul>
+<p><strong>Q55.</strong> A metodologia FMEA (Análise dos Modos de Falha e seus Efeitos) tem como produto principal:</p>
+<ul class='alts'><li>(A) o cronograma de paradas de manutenção</li><li>(B) a identificação sistemática dos modos de falha, seus efeitos e causas, com priorização pelo Número de Prioridade de Risco (NPR = severidade × ocorrência × detecção)</li><li>(C) o cálculo da espessura mínima requerida de um vaso</li><li>(D) o balanço térmico da unidade</li><li>(E) o inventário de sobressalentes por criticidade de custo</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 11</summary>
+<p><strong>Q51 — (C).</strong> A = MTBF/(MTBF + MTTR) = 200/208 = <strong>0,9615 ⇒ 96,2 %</strong>.</p>
+<p><strong>Q52 — (B).</strong> Fase 1 (mortalidade infantil, β &lt; 1) ⇒ combate-se com comissionamento e burn-in; fase 2 (β = 1) ⇒ falhas aleatórias, preventiva por tempo <strong>não</strong> ajuda; fase 3 (β &gt; 1) ⇒ desgaste, aí sim a substituição programada faz sentido. Esse raciocínio é a base da <strong>RCM</strong>.</p>
+<p><strong>Q53 — (B).</strong> Ordem de &quot;maturidade&quot;: corretiva não planejada → corretiva planejada → preventiva (tempo) → preditiva (condição) → detectiva (teste de funções ocultas, ex.: válvula de segurança) → engenharia de manutenção (eliminar a causa raiz).</p>
+<p><strong>Q54 — (B).</strong> 1× radial alto = desbalanceamento. <strong>Desalinhamento</strong> ⇒ 2× (e 1×) com componente <strong>axial</strong> elevada. <strong>Folga mecânica</strong> ⇒ múltiplos harmônicos (1×, 2×, 3×...) e sub-harmônicos 0,5×. <strong>Rolamento</strong> ⇒ frequências não síncronas e altas (BPFO/BPFI), detectadas por envelope/demodulação. <strong>Cavitação</strong> ⇒ ruído aleatório de banda larga em alta frequência.</p>
+<p><strong>Q55 — (B).</strong> FMEA prioriza ações pelo NPR. Complementa a RCM (que parte das funções e falhas funcionais) e a análise de criticidade usada para definir a política de manutenção de cada equipamento.</p>
+</details>
+<hr>
+<h2 id='d2-fórmulas-para-memorizar-folha-de-revisão-rápida'>Fórmulas para memorizar (folha de revisão rápida)</h2>
+<div class='tabela'><table><thead><tr><th>Tema</th><th>Fórmula</th></tr></thead><tbody><tr><td>Flambagem</td><td>P_cr = π²EI/L_e²</td></tr><tr><td>Torção em eixo maciço</td><td>τ = 16T/(πd³)</td></tr><tr><td>Flexão</td><td>σ = M·c/I</td></tr><tr><td>Vaso parede fina</td><td>σ_circ = pD/2t ; σ_long = pD/4t</td></tr><tr><td>ASME VIII Div.1 (costado)</td><td>t = PR/(SE − 0,6P)</td></tr><tr><td>von Mises (plano)</td><td>σ&#x27; = √(σ₁² − σ₁σ₂ + σ₂²)</td></tr><tr><td>Goodman</td><td>σ_a/S_e + σ_m/S_ut = 1/n</td></tr><tr><td>Reynolds</td><td>Re = ρVD/μ = VD/ν</td></tr><tr><td>Darcy-Weisbach</td><td>h_f = f(L/D)(V²/2g)</td></tr><tr><td>NPSH disponível</td><td>(p_atm − p_v)/γ ± h_geo − h_f</td></tr><tr><td>Potência hidráulica</td><td>P = ρgQH/η</td></tr><tr><td>Semelhança de bombas</td><td>Q∝N ; H∝N² ; P∝N³</td></tr><tr><td>Carnot</td><td>η = 1 − T_f/T_q (K)</td></tr><tr><td>COP refrigeração</td><td>T_f/(T_q − T_f)</td></tr><tr><td>MLDT</td><td>(ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂)</td></tr><tr><td>Trocador</td><td>q = U·A·F·MLDT</td></tr><tr><td>Condução</td><td>q = kAΔT/L</td></tr><tr><td>Vida de rolamento</td><td>L₁₀ = (C/P)^p ×10⁶ (p=3 esferas; 10/3 rolos)</td></tr><tr><td>Disponibilidade</td><td>A = MTBF/(MTBF + MTTR)</td></tr><tr><td>Confiabilidade (exponencial)</td><td>R(t) = e^(−λt) ; MTBF = 1/λ</td></tr><tr><td>Carbono equivalente (IIW)</td><td>CE = C + Mn/6 + (Cr+Mo+V)/5 + (Ni+Cu)/15</td></tr><tr><td>Joukowsky (golpe de aríete)</td><td>Δp = ρ·c·ΔV</td></tr></tbody></table></div>
+<hr>
+<h2 id='d2-pegadinhas-recorrentes-da-banca'>Pegadinhas recorrentes da banca</h2>
+<ol><li><strong>Temperatura em Kelvin</strong> em qualquer rendimento/COP de Carnot.</li><li><strong>σ_circ é o dobro de σ_long</strong> — a alternativa invertida é sempre uma das opções.</li><li><strong>Tresca é mais conservador</strong> que von Mises (nunca o contrário).</li><li><strong>Gaveta bloqueia, globo regula.</strong></li><li><strong>Série soma altura, paralelo soma vazão</strong> (em bombas).</li><li><strong>Surge = baixa vazão</strong> (não alta).</li><li><strong>LP não detecta descontinuidade subsuperficial</strong>; PM detecta, mas só em material ferromagnético.</li><li><strong>Radiografia é ruim para trinca</strong> orientada perpendicularmente ao feixe.</li><li><strong>Contracorrente tem MLDT maior</strong> que correntes paralelas.</li><li><strong>Na fase de falhas aleatórias, a manutenção preventiva por tempo não reduz a taxa de falhas.</strong></li><li><strong>Teste hidrostático &gt; PMTA</strong>, e o set da válvula de segurança se refere ao PMTA.</li><li><strong>Sensitização</strong> ocorre entre ~425 e 815 °C (resfriamento lento nessa faixa ou ciclo térmico de soldagem).</li></ol></section>
+<section class='doc' id='d3'><h1 id='d3-banco-de-questões-parte-2-aprofundamento'>Banco de Questões — Parte 2 (Aprofundamento)</h1>
+<h2 id='d3-petrobras-transpetro-engenheiro-mecânico'>Petrobras / Transpetro — Engenheiro Mecânico</h2>
+<blockquote>Continuação da Parte 1 (Q1 a Q55). Mesma dinâmica: resolva o bloco inteiro antes de conferir o gabarito comentado.</blockquote>
+<p><strong>Índice</strong></p>
+<ol><li><a href="#12-vasos-de-pressão-e-caldeiras--aprofundamento">Vasos de Pressão e Caldeiras — Aprofundamento</a></li><li><a href="#13-máquinas-de-fluxo--aprofundamento">Máquinas de Fluxo — Aprofundamento</a></li><li><a href="#14-tubulações-isométricos-e-especificação-de-material">Tubulações, Isométricos e Especificação de Material</a></li><li><a href="#15-sms-e-segurança-de-processo">SMS e Segurança de Processo</a></li><li><a href="#16-inglês-técnico">Inglês Técnico</a></li></ol>
+<hr>
+<h2 id='d3-12-vasos-de-pressão-e-caldeiras-aprofundamento'>12. Vasos de Pressão e Caldeiras — Aprofundamento</h2>
+<p><strong>Q56.</strong> Comparando tampos de vasos de pressão submetidos à mesma pressão interna, a ordem <strong>crescente</strong> de espessura requerida é:</p>
+<ul class='alts'><li>(A) torisférico, elíptico 2:1, hemisférico</li><li>(B) hemisférico, elíptico 2:1, torisférico</li><li>(C) elíptico 2:1, hemisférico, torisférico</li><li>(D) hemisférico, torisférico, elíptico 2:1</li><li>(E) todos requerem a mesma espessura</li></ul>
+<p><strong>Q57.</strong> No ASME VIII Divisão 1, a espessura do costado cilíndrico governada pela <strong>tensão longitudinal</strong> (junta circunferencial) é calculada por t = P·R/(2·S·E + 0,4·P). Em relação ao cálculo pela tensão circunferencial, essa espessura é:</p>
+<ul class='alts'><li>(A) maior, e por isso governa o projeto</li><li>(B) aproximadamente metade, e por isso normalmente <strong>não</strong> governa o projeto</li><li>(C) igual em qualquer situação</li><li>(D) independente do raio</li><li>(E) aplicável apenas a tampos planos</li></ul>
+<p><strong>Q58.</strong> A eficiência de junta soldada (E) no ASME VIII Div. 1, para junta de topo com dupla deposição (Tipo 1), assume os valores:</p>
+<ul class='alts'><li>(A) 1,00 com exame radiográfico total; 0,85 com radiografia por pontos; 0,70 sem radiografia</li><li>(B) 0,70 sempre, independentemente do exame</li><li>(C) 1,00 sempre que o material for aço-carbono</li><li>(D) 0,60 com radiografia total e 1,00 sem exame</li><li>(E) é definida pelo fabricante sem relação com o exame não destrutivo</li></ul>
+<p><strong>Q59.</strong> A classe de fluido &quot;A&quot;, segundo a NR-13, abrange:</p>
+<ul class='alts'><li>(A) apenas vapor d&#x27;água e água quente</li><li>(B) fluidos inflamáveis, combustíveis com temperatura ≥ 200 °C, tóxicos com limite de tolerância ≤ 20 ppm, hidrogênio e acetileno</li><li>(C) ar comprimido e nitrogênio</li><li>(D) somente gases liquefeitos de petróleo</li><li>(E) qualquer fluido acima de 10 bar</li></ul>
+<p><strong>Q60.</strong> Segundo a NR-13, o <strong>Profissional Habilitado</strong> é aquele que:</p>
+<ul class='alts'><li>(A) possui apenas curso de segurança de 40 horas</li><li>(B) tem competência legal para o exercício da profissão de engenheiro nas atividades referentes a projeto, acompanhamento de operação, manutenção, inspeção e supervisão de inspeção, com registro no conselho profissional</li><li>(C) é o operador com mais tempo de casa</li><li>(D) é qualquer técnico de nível médio treinado pela empresa</li><li>(E) é exclusivamente o inspetor certificado por entidade estrangeira</li></ul>
+<p><strong>Q61.</strong> Em uma caldeira <strong>aquatubular</strong>:</p>
+<ul class='alts'><li>(A) os gases de combustão circulam por dentro dos tubos e a água por fora</li><li>(B) a água circula por dentro dos tubos e os gases de combustão por fora, permitindo pressões e capacidades elevadas</li><li>(C) não há tubulão de vapor</li><li>(D) a pressão máxima é limitada a 10 bar</li><li>(E) o vapor gerado é sempre saturado úmido</li></ul>
+<p><strong>Q62.</strong> Em uma caldeira, o <strong>economizador</strong> tem a função de:</p>
+<ul class='alts'><li>(A) superaquecer o vapor acima da temperatura de saturação</li><li>(B) pré-aquecer a água de alimentação aproveitando o calor residual dos gases de combustão, elevando o rendimento</li><li>(C) reduzir a pressão do tubulão</li><li>(D) remover oxigênio dissolvido da água</li><li>(E) filtrar sólidos em suspensão</li></ul>
+<p><strong>Q63.</strong> A <strong>descarga de fundo</strong> (blowdown) de uma caldeira tem por objetivo principal:</p>
+<ul class='alts'><li>(A) aumentar a produção de vapor</li><li>(B) controlar a concentração de sólidos dissolvidos e em suspensão na água da caldeira, evitando incrustação e arraste</li><li>(C) elevar a temperatura da água de alimentação</li><li>(D) despressurizar rapidamente o equipamento em emergência</li><li>(E) substituir o tratamento químico da água</li></ul>
+<p><strong>Q64.</strong> O desaerador em um sistema de geração de vapor remove:</p>
+<ul class='alts'><li>(A) sílica e cloretos</li><li>(B) oxigênio e gás carbônico dissolvidos, reduzindo a corrosão por pites e a corrosão ácida no condensado</li><li>(C) apenas particulado sólido</li><li>(D) dureza cálcica e magnesiana</li><li>(E) hidrogênio difusível do aço dos tubos</li></ul>
+<p><strong>Q65.</strong> A incrustação nos tubos de uma caldeira leva à falha porque:</p>
+<ul class='alts'><li>(A) aumenta a transferência de calor e resfria o tubo</li><li>(B) atua como isolante térmico, elevando a temperatura do metal e provocando superaquecimento, fluência e ruptura do tubo</li><li>(C) reduz a pressão interna do tubo</li><li>(D) aumenta a espessura útil da parede</li><li>(E) impede a circulação dos gases de combustão</li></ul>
+<p><strong>Q66.</strong> No ASME VIII Div. 1 (edições atuais), a pressão do teste hidrostático de um vaso é dada por:</p>
+<ul class='alts'><li>(A) 1,0 × PMTA</li><li>(B) 1,3 × PMTA corrigida pela relação entre as tensões admissíveis na temperatura de teste e na de projeto</li><li>(C) 3,0 × PMTA</li><li>(D) 1,5 × pressão atmosférica</li><li>(E) igual à pressão de abertura da válvula de segurança</li></ul>
+<p><strong>Q67.</strong> A vida remanescente de um equipamento sob corrosão, conforme a metodologia da API 510, é calculada por:</p>
+<ul class='alts'><li>(A) (t_atual − t_mínima requerida) / taxa de corrosão</li><li>(B) t_atual / (t_nominal × 2)</li><li>(C) taxa de corrosão × tempo de campanha</li><li>(D) t_nominal − t_atual</li><li>(E) sobreespessura de corrosão / PMTA</li></ul>
+<p><strong>Q68.</strong> Relacione corretamente as normas API de inspeção em serviço:</p>
+<ul class='alts'><li>(A) API 510 — tubulações; API 570 — vasos; API 653 — caldeiras</li><li>(B) API 510 — vasos de pressão; API 570 — tubulações; API 653 — tanques de armazenamento</li><li>(C) API 510 — tanques; API 570 — trocadores; API 653 — vasos</li><li>(D) API 579 — inspeção de válvulas; API 580 — soldagem</li><li>(E) todas tratam exclusivamente de projeto, e não de inspeção em serviço</li></ul>
+<p><strong>Q69.</strong> Um vaso submetido a <strong>pressão externa</strong> (vácuo) tem seu dimensionamento governado por:</p>
+<ul class='alts'><li>(A) escoamento por tração no costado</li><li>(B) instabilidade elástica (colapso/flambagem da casca), sendo o comprimento não suportado reduzido por anéis enrijecedores</li><li>(C) tensão circunferencial de tração</li><li>(D) fadiga de baixo ciclo apenas</li><li>(E) fluência à temperatura ambiente</li></ul>
+<p><strong>Q70.</strong> O tratamento térmico de alívio de tensões (PWHT) em vasos de aço-carbono, pelo ASME VIII Div. 1, é em geral exigido quando:</p>
+<ul class='alts'><li>(A) a espessura da junta supera cerca de 38 mm (1½&quot;), além de casos de serviço severo (H₂S, cáustico) e materiais específicos</li><li>(B) a espessura é inferior a 5 mm</li><li>(C) o vaso é fabricado em aço inoxidável austenítico, sempre</li><li>(D) a pressão de projeto é menor que 1 bar</li><li>(E) o teste hidrostático foi aprovado</li></ul>
+<p><strong>Q71.</strong> O reforço de aberturas (bocais) em vasos de pressão, conforme o critério de <strong>área de reforço</strong> do ASME VIII Div. 1:</p>
+<ul class='alts'><li>(A) exige que a área de metal removida pela abertura seja compensada por metal disponível na vizinhança (pescoço, chapa de reforço e solda)</li><li>(B) só é necessário para bocais acima de 24&quot;</li><li>(C) dispensa qualquer verificação se o bocal for soldado com penetração total</li><li>(D) considera apenas a espessura do tampo</li><li>(E) baseia-se exclusivamente na eficiência de junta</li></ul>
+<p><strong>Q72.</strong> Um vaso de pressão em operação apresentou espessura medida por ultrassom de 12,5 mm; a espessura mínima requerida é 9,0 mm e a taxa de corrosão medida é 0,25 mm/ano. Aplicando o critério da API 510, a vida remanescente e o intervalo máximo de inspeção interna (metade da vida remanescente, limitado a 10 anos) são:</p>
+<ul class='alts'><li>(A) 14 anos e 7 anos</li><li>(B) 10 anos e 5 anos</li><li>(C) 14 anos e 10 anos</li><li>(D) 20 anos e 10 anos</li><li>(E) 7 anos e 3,5 anos</li></ul>
+<p><strong>Q73.</strong> Sobre a válvula de segurança em vasos de pressão, é correto afirmar que:</p>
+<ul class='alts'><li>(A) a pressão de abertura (set) pode ultrapassar a PMTA em até 50 %</li><li>(B) para vaso protegido por uma única válvula, o set não deve exceder a PMTA e a sobrepressão de acumulação admitida é de 10 % (16 % com múltiplas válvulas e 21 % em caso de fogo)</li><li>(C) o blowdown é a diferença entre a pressão de projeto e a atmosférica</li><li>(D) a válvula deve ser instalada sempre na linha de sucção da bomba</li><li>(E) o dispositivo dispensa teste periódico em bancada</li></ul>
+<p><strong>Q74.</strong> A instrumentação mínima de segurança exigida pela NR-13 para vasos de pressão inclui:</p>
+<ul class='alts'><li>(A) apenas manômetro</li><li>(B) válvula(s) ou dispositivo(s) de segurança com pressão de abertura ajustada ≤ PMTA, dispositivo de indicação de pressão de operação e, quando aplicável, indicador de nível</li><li>(C) somente indicador de nível e termômetro</li><li>(D) sistema de supervisão remota obrigatório em todas as categorias</li><li>(E) exclusivamente disco de ruptura</li></ul>
+<p><strong>Q75.</strong> O prontuário do vaso de pressão exigido pela NR-13 deve conter, essencialmente:</p>
+<ul class='alts'><li>(A) apenas a nota fiscal do equipamento</li><li>(B) código de projeto, especificação dos materiais, procedimentos de fabricação, metodologia de inspeção, PMTA, registros de tratamentos térmicos e END, e desenhos</li><li>(C) somente o registro de operadores treinados</li><li>(D) o plano de contas do centro de custo</li><li>(E) o relatório de comissionamento elétrico</li></ul>
+<p><strong>Q76.</strong> A tensão admissível (S) dos materiais nos códigos de projeto, à medida que a temperatura de operação aumenta:</p>
+<ul class='alts'><li>(A) permanece constante até 600 °C</li><li>(B) diminui, passando a ser governada por fluência (creep) acima de certa temperatura característica do material</li><li>(C) aumenta proporcionalmente à temperatura</li><li>(D) é indiferente ao material escolhido</li><li>(E) depende apenas da espessura da chapa</li></ul>
+<p><strong>Q77.</strong> Na inspeção interna de um vaso de pressão, além da NR-13, aplica-se obrigatoriamente a norma regulamentadora:</p>
+<ul class='alts'><li>(A) NR-10, por risco elétrico</li><li>(B) NR-33, por tratar-se de espaço confinado, exigindo Permissão de Entrada e Trabalho, monitoramento atmosférico e vigia</li><li>(C) NR-35, exclusivamente</li><li>(D) NR-12, por tratar-se de máquina</li><li>(E) NR-17, por ergonomia</li></ul>
+<p><strong>Q78.</strong> O fenômeno de <strong>corrosão cáustica</strong> (caustic embrittlement/gouging) em caldeiras está associado a:</p>
+<ul class='alts'><li>(A) excesso de oxigênio na água de alimentação</li><li>(B) concentração local de soda em regiões de alta taxa de evaporação ou depósitos, com ataque do metal e possível fissuração</li><li>(C) pH excessivamente ácido no condensado</li><li>(D) uso de hidrazina como sequestrante</li><li>(E) resfriamento rápido dos tubos de fornalha</li></ul>
+<p><strong>Q79.</strong> Um vaso de pressão tem PMTA de 20 kgf/cm² e volume de 5 m³, operando com GLP. Segundo a NR-13, esse equipamento se enquadra:</p>
+<ul class='alts'><li>(A) na classe de fluido &quot;D&quot;, categoria V</li><li>(B) na classe de fluido &quot;A&quot; (inflamável), com grupo de potencial de risco definido pelo produto P·V = 100, resultando em categoria I</li><li>(C) na classe &quot;C&quot;, categoria IV</li><li>(D) fora do escopo da NR-13</li><li>(E) como caldeira de categoria B</li></ul>
+<p><strong>Q80.</strong> A técnica de inspeção mais adequada para detectar <strong>perda de espessura generalizada</strong> por corrosão interna em um costado de vaso, sem abrir o equipamento, é:</p>
+<ul class='alts'><li>(A) líquido penetrante</li><li>(B) medição de espessura por ultrassom (UT), com mapeamento de pontos ou varredura automatizada</li><li>(C) inspeção visual interna</li><li>(D) teste hidrostático</li><li>(E) análise de vibração</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 12</summary>
+<p><strong>Q56 — (B).</strong> Hemisférico é o mais eficiente (t = PR/(2SE − 0,2P)), depois o elíptico 2:1 (t = PD/(2SE − 0,2P)) e por último o torisférico (t = 0,885PL/(SE − 0,1P)), o mais barato de fabricar e o mais espesso. Tampo <strong>plano</strong> é o pior de todos estruturalmente.</p>
+<p><strong>Q57 — (B).</strong> A tensão longitudinal é metade da circunferencial, logo a espessura requerida é aproximadamente metade. Governa apenas em casos especiais (grandes cargas de vento/sismo em vasos verticais, ou vaso sob pressão externa).</p>
+<p><strong>Q58 — (A).</strong> Decorar a tríade <strong>1,00 / 0,85 / 0,70</strong> para junta Tipo 1. Menor E ⇒ maior espessura ⇒ mais aço. Por isso a radiografia total costuma se pagar em vasos grandes.</p>
+<p><strong>Q59 — (B).</strong> Classes: <strong>A</strong> (o pior caso), <strong>B</strong> (combustíveis não enquadrados em A), <strong>C</strong> (vapor d&#x27;água, ar comprimido, nitrogênio) e <strong>D</strong> (água e outros fluidos não enquadrados). A classe do fluido + o grupo de potencial de risco (P·V) definem a categoria I a V.</p>
+<p><strong>Q60 — (B).</strong> A NR-13 distingue <strong>Profissional Habilitado</strong> (engenheiro com registro no conselho e competência na área) do <strong>operador</strong> (com treinamento de segurança na operação) e do <strong>Serviço Próprio de Inspeção de Equipamentos (SPIE)</strong>, que quando certificado permite estender prazos de inspeção.</p>
+<p><strong>Q61 — (B).</strong> Aquatubular: água nos tubos, altas pressões e capacidades (usinas, refinarias). Flamotubular (fogotubular): gases nos tubos, limitada a pressões e capacidades menores (uso industrial geral).</p>
+<p><strong>Q62 — (B).</strong> Ordem no caminho dos gases: fornalha → superaquecedor → <strong>economizador</strong> (aquece a água) → pré-aquecedor de ar. Cada um recupera calor em nível térmico decrescente.</p>
+<p><strong>Q63 — (B).</strong> Blowdown de fundo remove lodo/sólidos depositados; a purga contínua (de superfície) controla o TDS/condutividade. Purga excessiva desperdiça energia; purga insuficiente gera incrustação e arraste (carry-over).</p>
+<p><strong>Q64 — (B).</strong> O desaerador trabalha por aquecimento a vapor até a saturação (a solubilidade dos gases cai a zero). O residual de O₂ é eliminado quimicamente: sulfito de sódio (baixa pressão) ou hidrazina/substitutos (alta pressão).</p>
+<p><strong>Q65 — (B).</strong> A condutividade do depósito é muito menor que a do aço. É a causa clássica de <strong>ruptura por superaquecimento de longa duração</strong> (creep), com aparência de &quot;boca de peixe&quot; de bordas grossas — diferente da ruptura de curta duração, de bordas finas e afiadas.</p>
+<p><strong>Q66 — (B).</strong> Fórmula: P_teste = 1,3 × PMTA × (S_teste/S_projeto). O antigo fator 1,5 foi substituído por 1,3 nas edições modernas. Teste pneumático, quando permitido, usa 1,1 × PMTA.</p>
+<p><strong>Q67 — (A).</strong> Vida remanescente = (t_atual − t_requerida)/taxa. A taxa de corrosão pode ser de <strong>curto prazo</strong> (duas últimas medições) ou de <strong>longo prazo</strong> (primeira e última); adota-se a mais conservadora.</p>
+<p><strong>Q68 — (B).</strong> Complementando: <strong>API 579</strong> = adequação ao uso (Fitness-For-Service); <strong>API 580/581</strong> = inspeção baseada em risco (RBI).</p>
+<p><strong>Q69 — (B).</strong> Sob pressão externa, o que manda não é a resistência, mas a <strong>estabilidade</strong>. Reduz-se o comprimento não suportado com anéis enrijecedores (stiffener rings) — o mesmo princípio da flambagem de coluna aplicado à casca.</p>
+<p><strong>Q70 — (A).</strong> UCS-56. O PWHT reduz tensões residuais, revenido da ZTA e melhora resistência à CST — motivo pelo qual serviços com <strong>H₂S</strong> (NACE) e <strong>cáustico</strong> exigem alívio mesmo em espessuras menores.</p>
+<p><strong>Q71 — (A).</strong> Área de reforço (UG-37): A_requerida = d × t_r × F + 2t_n × t_r ×(1 − F); o metal disponível vem do excesso de espessura do casco, do pescoço do bocal, da chapa de reforço e dos filetes de solda.</p>
+<p><strong>Q72 — (A).</strong> Vida = (12,5 − 9,0)/0,25 = <strong>14 anos</strong>. Intervalo de inspeção interna = metade da vida remanescente = <strong>7 anos</strong> (o teto seria 10 anos).</p>
+<p><strong>Q73 — (B).</strong> Números-chave: set ≤ PMTA; acumulação <strong>10 %</strong> (válvula única), <strong>16 %</strong> (múltiplas) e <strong>21 %</strong> (contingência de fogo externo). <strong>Blowdown</strong> é a queda de pressão necessária para a válvula <strong>fechar</strong> após aberta (tipicamente 7 %).</p>
+<p><strong>Q74 — (B).</strong> A NR-13 também exige dispositivo de controle de nível em vasos com interface líquida quando aplicável, e placa de identificação indelével com fabricante, nº de série, ano, PMTA, pressão de teste, código de projeto e categoria.</p>
+<p><strong>Q75 — (B).</strong> O prontuário é do <strong>fabricante</strong>; o <strong>registro de segurança</strong>, o relatório de inspeção e o projeto de instalação são os outros documentos exigidos. Quando o prontuário se perde, é necessário reconstituí-lo por Profissional Habilitado.</p>
+<p><strong>Q76 — (B).</strong> As tabelas de S (Seção II Parte D) mostram a queda com a temperatura. Acima da temperatura de fluência, S passa a ser regido por critérios de taxa de deformação/ruptura em 100.000 h, não mais pelo escoamento.</p>
+<p><strong>Q77 — (B).</strong> NR-33 é a norma de espaços confinados: PET, supervisor de entrada, vigia permanente, monitoramento contínuo de O₂ (19,5 % a 23 %), gases inflamáveis (&lt; 10 % do LIE) e tóxicos, além de bloqueio e isolamento das linhas (raquetes/blinds).</p>
+<p><strong>Q78 — (B).</strong> Ocorre onde há evaporação intensa e concentração (sob depósitos, em fendas, em regiões de DNB). O controle é via tratamento com fosfato coordenado ou regime AVT e limitação de alcalinidade livre.</p>
+<p><strong>Q79 — (B).</strong> GLP = inflamável ⇒ <strong>classe A</strong>. P·V = 20 × 5 = 100 (em kgf/cm² × m³); com P·V ≥ 100 e classe A, cai-se no grupo 1 ⇒ <strong>categoria I</strong> (a mais exigente: inspeção externa a cada 1 ano, interna a cada 3 anos e teste hidrostático a cada 6 anos, sem SPIE).</p>
+<p><strong>Q80 — (B).</strong> UT é o método de eleição para espessura remanescente e pode ser feito com o equipamento em operação. Para perda <strong>localizada</strong> (pites), combina-se com varredura por ondas guiadas, correntes parasitas pulsadas ou radiografia de perfil em linhas isoladas.</p>
+</details>
+<hr>
+<h2 id='d3-13-máquinas-de-fluxo-aprofundamento'>13. Máquinas de Fluxo — Aprofundamento</h2>
+<p><strong>Q81.</strong> A velocidade específica (n_s = n√Q/H^0,75) de uma bomba serve para:</p>
+<ul class='alts'><li>(A) determinar a potência do motor</li><li>(B) classificar a geometria do rotor — valores baixos indicam rotor radial (alta altura, baixa vazão) e valores altos indicam rotor axial (baixa altura, alta vazão)</li><li>(C) calcular o NPSH requerido diretamente</li><li>(D) medir a rugosidade do rotor</li><li>(E) definir a classe de pressão da carcaça</li></ul>
+<p><strong>Q82.</strong> Uma bomba centrífuga eleva 180 m³/h de água (ρ = 1.000 kg/m³) a uma altura manométrica de 40 m, com rendimento total de 75 %. A potência absorvida no eixo, em kW, é aproximadamente:</p>
+<ul class='alts'><li>(A) 19,6</li><li>(B) 26,2</li><li>(C) 32,7</li><li>(D) 40,0</li><li>(E) 52,3</li></ul>
+<p><strong>Q83.</strong> O ponto de operação de uma bomba centrífuga é definido:</p>
+<ul class='alts'><li>(A) pelo ponto de máximo rendimento da bomba, sempre</li><li>(B) pela interseção da curva característica da bomba (H × Q) com a curva do sistema</li><li>(C) pela vazão nominal indicada na placa do motor</li><li>(D) pelo NPSH requerido no shut-off</li><li>(E) pela pressão de descarga máxima do fabricante</li></ul>
+<p><strong>Q84.</strong> Operar uma bomba centrífuga com a válvula de descarga totalmente fechada (shut-off) por tempo prolongado é perigoso porque:</p>
+<ul class='alts'><li>(A) a potência absorvida cresce indefinidamente, queimando o motor</li><li>(B) toda a energia fornecida se converte em calor no líquido retido, podendo vaporizá-lo e danificar a bomba — daí a linha de vazão mínima (recirculação)</li><li>(C) a bomba passa a operar em regime laminar</li><li>(D) o NPSH disponível aumenta demais</li><li>(E) ocorre inversão do sentido de rotação</li></ul>
+<p><strong>Q85.</strong> Em uma bomba de <strong>deslocamento positivo</strong>, fechar a válvula de descarga:</p>
+<ul class='alts'><li>(A) reduz a vazão gradualmente até zero, sem risco</li><li>(B) provoca elevação descontrolada da pressão, podendo romper a tubulação — por isso é obrigatória uma válvula de alívio na descarga</li><li>(C) não altera a pressão, pois a vazão é proporcional à pressão</li><li>(D) aumenta o rendimento volumétrico</li><li>(E) é o procedimento normal de partida</li></ul>
+<p><strong>Q86.</strong> O aumento da viscosidade do líquido bombeado por uma bomba centrífuga provoca:</p>
+<ul class='alts'><li>(A) aumento da vazão, da altura e do rendimento</li><li>(B) redução de vazão, altura e rendimento, com aumento da potência absorvida</li><li>(C) redução apenas do NPSH requerido</li><li>(D) nenhum efeito, pois a bomba é volumétrica</li><li>(E) aumento da altura de shut-off em 50 %</li></ul>
+<p><strong>Q87.</strong> O empuxo axial em bombas centrífugas de simples sucção pode ser reduzido por:</p>
+<ul class='alts'><li>(A) aumento da rugosidade do rotor</li><li>(B) furos de equilíbrio no cubo do rotor, tambor/disco de balanceamento, rotor de dupla sucção ou rotores montados em oposição</li><li>(C) redução da folga do anel de desgaste para zero</li><li>(D) uso de gaxeta em vez de selo mecânico</li><li>(E) instalação de válvula de retenção na sucção</li></ul>
+<p><strong>Q88.</strong> A norma <strong>API 610</strong> trata de:</p>
+<ul class='alts'><li>(A) compressores centrífugos</li><li>(B) bombas centrífugas para as indústrias de petróleo, petroquímica e gás natural, definindo configurações como OH, BB e VS</li><li>(C) turbinas a vapor de contrapressão</li><li>(D) selos mecânicos exclusivamente</li><li>(E) tanques de armazenamento atmosférico</li></ul>
+<p><strong>Q89.</strong> Comparando as curvas H × Q, uma curva <strong>estável (continuamente descendente)</strong> é preferível porque:</p>
+<ul class='alts'><li>(A) permite maior vazão no shut-off</li><li>(B) garante um único ponto de operação para cada altura, o que é essencial na associação de bombas em paralelo e no controle da vazão</li><li>(C) elimina a necessidade de NPSH</li><li>(D) reduz a potência no ponto de melhor eficiência</li><li>(E) aumenta a velocidade específica</li></ul>
+<p><strong>Q90.</strong> No compressor alternativo, a eficiência volumétrica é reduzida principalmente pelo:</p>
+<ul class='alts'><li>(A) espaço morto (volume nocivo), que reexpande o gás retido e atrasa a admissão</li><li>(B) resfriamento intermediário</li><li>(C) uso de válvulas automáticas de placa</li><li>(D) aumento do curso do pistão</li><li>(E) emprego de lubrificação forçada</li></ul>
+<p><strong>Q91.</strong> O resfriamento intermediário (intercooling) na compressão em múltiplos estágios:</p>
+<ul class='alts'><li>(A) aumenta o trabalho de compressão</li><li>(B) aproxima o processo do isotérmico, reduzindo o trabalho total e a temperatura de descarga</li><li>(C) só é aplicável em compressores centrífugos</li><li>(D) elimina a necessidade de vaso separador de líquido</li><li>(E) reduz a vazão mássica processada</li></ul>
+<p><strong>Q92.</strong> Para um mesmo gás e mesma razão de compressão, o trabalho específico de compressão obedece à ordem:</p>
+<ul class='alts'><li>(A) isotérmico &lt; politrópico &lt; adiabático (isentrópico)</li><li>(B) adiabático &lt; politrópico &lt; isotérmico</li><li>(C) politrópico &lt; isotérmico &lt; adiabático</li><li>(D) todos iguais</li><li>(E) depende apenas da vazão</li></ul>
+<p><strong>Q93.</strong> O arraste de líquido para o cilindro de um compressor alternativo:</p>
+<ul class='alts'><li>(A) melhora a vedação dos anéis</li><li>(B) pode provocar golpe de líquido e quebra de válvulas, biela ou cabeçote, sendo prevenido por vaso separador (knock-out drum) na sucção</li><li>(C) aumenta a eficiência volumétrica</li><li>(D) é desejável para resfriar o gás</li><li>(E) não tem efeito, pois o líquido é comprimido normalmente</li></ul>
+<p><strong>Q94.</strong> A regulagem de vazão de uma bomba centrífuga por <strong>inversor de frequência (VFD)</strong>, comparada ao estrangulamento por válvula:</p>
+<ul class='alts'><li>(A) consome mais energia, pois o inversor tem perdas</li><li>(B) é mais eficiente, pois reduz a rotação e a potência cai com o cubo da rotação, em vez de dissipar energia na válvula</li><li>(C) é aplicável apenas a bombas de deslocamento positivo</li><li>(D) aumenta o NPSH requerido proporcionalmente</li><li>(E) impede a operação em vazões parciais</li></ul>
+<p><strong>Q95.</strong> Em turbinas a vapor, a diferença fundamental entre os estágios de <strong>ação (impulso)</strong> e de <strong>reação</strong> é que:</p>
+<ul class='alts'><li>(A) na ação, a expansão ocorre integralmente nos bocais fixos, e as palhetas móveis apenas mudam a direção do escoamento; na reação, a expansão ocorre também nas palhetas móveis</li><li>(B) na reação não há queda de pressão</li><li>(C) a ação exige pressão de admissão menor que a atmosférica</li><li>(D) a reação só se aplica a turbinas hidráulicas</li><li>(E) ambas dispensam controle de velocidade</li></ul>
+<p><strong>Q96.</strong> Em uma turbina a gás operando em ciclo Brayton, a <strong>temperatura de entrada da turbina (TIT)</strong>:</p>
+<ul class='alts'><li>(A) não influencia o rendimento</li><li>(B) é limitada pela resistência metalúrgica das palhetas, sendo elevada por superligas, revestimentos térmicos (TBC) e resfriamento interno das palhetas</li><li>(C) deve ser mantida abaixo de 300 °C</li><li>(D) é definida pela pressão do condensador</li><li>(E) só importa em ciclos com regeneração</li></ul>
+<p><strong>Q97.</strong> O ejetor a vapor é utilizado tipicamente para:</p>
+<ul class='alts'><li>(A) elevar líquidos a grandes alturas</li><li>(B) produzir vácuo em colunas de destilação e condensadores, sem partes móveis</li><li>(C) comprimir gases acima de 100 bar</li><li>(D) medir vazão em linhas de processo</li><li>(E) resfriar óleo lubrificante</li></ul>
+<p><strong>Q98.</strong> A distinção usual entre ventilador, soprador (blower) e compressor baseia-se:</p>
+<ul class='alts'><li>(A) no tipo de acionamento</li><li>(B) na razão de pressão desenvolvida — ventilador (até ~1,1), soprador (~1,1 a 2,0) e compressor (acima de ~2,0)</li><li>(C) na vazão volumétrica exclusivamente</li><li>(D) no material da carcaça</li><li>(E) no tipo de mancal utilizado</li></ul>
+<p><strong>Q99.</strong> Sobre o sistema de selagem e óleo de compressores centrífugos de processo, as normas aplicáveis são:</p>
+<ul class='alts'><li>(A) API 617 (compressores centrífugos e expansores) e API 614 (sistemas de óleo lubrificante, de selagem e de controle)</li><li>(B) API 650 e API 653</li><li>(C) ASME B31.4 e B31.8</li><li>(D) NR-13 e NR-12 apenas</li><li>(E) IEC 61511 e API 14C</li></ul>
+<p><strong>Q100.</strong> A equação de Euler das turbomáquinas (H = (u₂c_u2 − u₁c_u1)/g) estabelece que:</p>
+<ul class='alts'><li>(A) a altura teórica depende apenas da vazão</li><li>(B) a energia transferida ao fluido depende das velocidades tangenciais do rotor e das componentes tangenciais da velocidade absoluta na entrada e na saída</li><li>(C) o rendimento é sempre unitário</li><li>(D) o NPSH requerido é função do diâmetro do eixo</li><li>(E) o triângulo de velocidades é irrelevante no projeto do rotor</li></ul>
+<p><strong>Q101.</strong> Uma bomba centrífuga apresenta, no ponto de operação, NPSH requerido de 4,5 m. O NPSH disponível calculado é de 4,8 m. A avaliação correta é:</p>
+<ul class='alts'><li>(A) a instalação está adequada, com ampla margem</li><li>(B) a margem de 0,3 m é insuficiente frente à prática usual (mínimo de 0,5 a 1,0 m ou 10 %), havendo risco de cavitação em transientes</li><li>(C) haverá cavitação certa e imediata</li><li>(D) o NPSH disponível deve ser sempre menor que o requerido</li><li>(E) o NPSH não se aplica a bombas centrífugas</li></ul>
+<p><strong>Q102.</strong> A &quot;recirculação interna&quot; em bombas centrífugas operando muito abaixo da vazão de melhor eficiência (BEP) provoca:</p>
+<ul class='alts'><li>(A) aumento do rendimento</li><li>(B) vórtices na entrada e saída do rotor, com pulsação de pressão, vibração, ruído e danos por cavitação, mesmo com NPSH adequado</li><li>(C) redução do empuxo radial a zero</li><li>(D) escoamento perfeitamente uniforme nas palhetas</li><li>(E) eliminação da necessidade de linha de vazão mínima</li></ul>
+<p><strong>Q103.</strong> Em compressores centrífugos, a linha de controle <strong>anti-surge</strong>:</p>
+<ul class='alts'><li>(A) fecha a válvula de sucção quando a vazão cai</li><li>(B) abre a válvula de reciclo (recycle/blow-off) para manter a vazão acima do limite de surge, com margem de segurança sobre a linha de surge</li><li>(C) atua somente em compressores alternativos</li><li>(D) reduz a rotação até zero</li><li>(E) é acionada quando a vazão atinge o valor máximo</li></ul>
+<p><strong>Q104.</strong> Uma bomba opera a 1.750 rpm fornecendo 100 m³/h a 30 m. Se a rotação for reduzida para 1.400 rpm, a nova vazão e a nova altura serão aproximadamente:</p>
+<ul class='alts'><li>(A) 80 m³/h e 19,2 m</li><li>(B) 80 m³/h e 24,0 m</li><li>(C) 125 m³/h e 46,9 m</li><li>(D) 100 m³/h e 30 m</li><li>(E) 64 m³/h e 19,2 m</li></ul>
+<p><strong>Q105.</strong> A perda de carga em uma linha de recalque, para escoamento turbulento, é aproximadamente proporcional ao quadrado da vazão. Se a vazão for reduzida à metade, mantendo a mesma tubulação, a perda de carga distribuída passará a ser aproximadamente:</p>
+<ul class='alts'><li>(A) metade da original</li><li>(B) um quarto da original</li><li>(C) o dobro da original</li><li>(D) a mesma</li><li>(E) um oitavo da original</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 13</summary>
+<p><strong>Q81 — (B).</strong> n_s baixo ⇒ rotor <strong>radial</strong> (centrífugo puro, muita altura); n_s intermediário ⇒ <strong>fluxo misto</strong> (Francis); n_s alto ⇒ <strong>axial</strong> (propulsor, muita vazão). O mesmo raciocínio vale para turbinas hidráulicas (Pelton → Francis → Kaplan).</p>
+<p><strong>Q82 — (B).</strong> Q = 180 m³/h = 0,05 m³/s. P_hidráulica = ρgQH = 1.000 × 9,81 × 0,05 × 40 = 19,62 kW. P_eixo = 19,62/0,75 ≈ <strong>26,2 kW</strong>. Cuidado com a conversão de m³/h para m³/s (dividir por 3.600).</p>
+<p><strong>Q83 — (B).</strong> A curva do sistema é H_sist = H_estática + k·Q². Alterar a válvula altera k e desloca o ponto sobre a curva da bomba.</p>
+<p><strong>Q84 — (B).</strong> Na centrífuga, a potência no shut-off é <strong>mínima</strong>, não máxima — mas não há vazão para retirar o calor. Daí a linha de vazão mínima contínua ou o controle por by-pass modulante (ARC valve).</p>
+<p><strong>Q85 — (B).</strong> Na bomba volumétrica a vazão é imposta pelo deslocamento; a pressão é imposta pelo sistema. É a diferença conceitual mais cobrada entre os dois tipos.</p>
+<p><strong>Q86 — (B).</strong> Aplicam-se os fatores de correção do Hydraulic Institute (C_Q, C_H, C_η). Para viscosidades elevadas, o correto é migrar para bomba de deslocamento positivo (engrenagens, parafuso, lóbulos).</p>
+<p><strong>Q87 — (B).</strong> Em bombas multiestágio de alta pressão, o dispositivo típico é o <strong>tambor de balanceamento</strong> ou o <strong>disco de balanceamento</strong>; a carga residual é absorvida por mancal axial (Kingsbury).</p>
+<p><strong>Q88 — (B).</strong> Nomenclatura API 610: <strong>OH</strong> (overhung, em balanço), <strong>BB</strong> (between bearings, entre mancais) e <strong>VS</strong> (vertically suspended). A ANSI/ASME B73 cobre as bombas de processo químico de linha padronizada.</p>
+<p><strong>Q89 — (B).</strong> Curva instável (com &quot;corcova&quot;) permite dois pontos para a mesma altura, gerando oscilação de carga entre bombas em paralelo (hunting).</p>
+<p><strong>Q90 — (A).</strong> η_v ≈ 1 − c[(P₂/P₁)^(1/n) − 1], com c = fração de espaço morto. Quanto maior a razão de compressão, menor a eficiência volumétrica — o que justifica a compressão em múltiplos estágios. A regulagem por bolsões de volume variável usa exatamente esse efeito.</p>
+<p><strong>Q91 — (B).</strong> O trabalho de compressão é a área à esquerda da curva no diagrama P-v: resfriar entre estágios &quot;puxa&quot; a curva para a esquerda, aproximando-a da isoterma.</p>
+<p><strong>Q92 — (A).</strong> Isotérmico é o mínimo teórico (irrealizável), adiabático o máximo. O politrópico real fica entre os dois.</p>
+<p><strong>Q93 — (B).</strong> Líquido é incompressível: em um cilindro alternativo, gera pico de pressão instantâneo. Proteções: KO drum, dreno automático, aquecimento da linha de sucção e alarme de nível alto.</p>
+<p><strong>Q94 — (B).</strong> P ∝ N³. Reduzir 20 % da rotação reduz cerca de 50 % da potência. O estrangulamento apenas dissipa energia como perda de carga, mantendo alta a potência.</p>
+<p><strong>Q95 — (A).</strong> Ação: queda de pressão só nos bocais fixos; grau de reação = 0. Reação: queda de pressão repartida entre fixas e móveis (grau de reação ≈ 50 % nas turbinas Parsons). O estágio Curtis é um impulso com duplo escalonamento de velocidade.</p>
+<p><strong>Q96 — (B).</strong> TIT mais alta ⇒ mais rendimento e mais potência específica, mas é limitada por creep/oxidação. Daí superligas de Ni monocristalinas, TBC cerâmicos e resfriamento por filme com ar do compressor.</p>
+<p><strong>Q97 — (B).</strong> Ejetor: sem partes móveis, robusto, mas de baixa eficiência energética. Muito usado em torres de vácuo de refino, geralmente em dois ou três estágios com condensadores intermediários.</p>
+<p><strong>Q98 — (B).</strong> Faixas aproximadas — a banca costuma cobrar a ordem de grandeza, não o número exato.</p>
+<p><strong>Q99 — (A).</strong> API 617 (compressores), API 614 (sistemas de óleo), API 670 (sistemas de monitoramento de máquinas: vibração, posição axial, temperatura de mancais).</p>
+<p><strong>Q100 — (B).</strong> É a base do projeto do rotor: a altura teórica cresce com u₂ (logo, com o diâmetro e a rotação) e com a componente tangencial c_u2, que depende do ângulo de saída das pás.</p>
+<p><strong>Q101 — (B).</strong> A prática de projeto (e a API 610) trabalha com margem de NPSH. Transientes de partida, variação de temperatura do produto e sujeira no filtro de sucção consomem rapidamente 0,3 m.</p>
+<p><strong>Q102 — (B).</strong> Recirculação de sucção e de descarga são falhas típicas de operação &quot;à esquerda&quot; do BEP. É o motivo de se exigir vazão mínima <strong>contínua</strong> (em geral 25 a 40 % do BEP), distinta da vazão mínima térmica.</p>
+<p><strong>Q103 — (B).</strong> A linha de controle fica deslocada à direita da linha de surge (margem típica de 10 %). A válvula anti-surge deve ser de ação rápida (abre em menos de 2 s) e &quot;fail-open&quot;.</p>
+<p><strong>Q104 — (A).</strong> Q₂ = 100 × (1.400/1.750) = <strong>80 m³/h</strong>; H₂ = 30 × (1.400/1.750)² = 30 × 0,64 = <strong>19,2 m</strong>.</p>
+<p><strong>Q105 — (B).</strong> h_f ∝ Q². Metade da vazão ⇒ <strong>um quarto</strong> da perda. Esse é o motivo de a curva do sistema ser uma parábola.</p>
+</details>
+<hr>
+<h2 id='d3-14-tubulações-isométricos-e-especificação-de-material'>14. Tubulações, Isométricos e Especificação de Material</h2>
+<p><strong>Q106.</strong> Sobre a designação de tubos pelo NPS (Nominal Pipe Size) e Schedule, é correto afirmar que:</p>
+<ul class='alts'><li>(A) o NPS corresponde exatamente ao diâmetro interno em polegadas</li><li>(B) para um mesmo NPS, o <strong>diâmetro externo é constante</strong> e o aumento do Schedule aumenta a espessura da parede, reduzindo o diâmetro interno</li><li>(C) o Schedule indica o material do tubo</li><li>(D) o aumento do Schedule aumenta o diâmetro externo</li><li>(E) tubos de NPS diferentes têm sempre a mesma espessura</li></ul>
+<p><strong>Q107.</strong> A espessura mínima de parede de um tubo reto sob pressão interna, segundo a ASME B31.3, é dada por t = P·D/[2(S·E·W + P·Y)]. Nessa expressão, o coeficiente Y:</p>
+<ul class='alts'><li>(A) é a eficiência de junta longitudinal</li><li>(B) é um fator que depende do material e da temperatura, corrigindo a fórmula para paredes espessas</li><li>(C) representa a sobreespessura de corrosão</li><li>(D) é a tolerância de fabricação do tubo</li><li>(E) equivale ao fator de segurança global</li></ul>
+<p><strong>Q108.</strong> As normas ASME B31 e seus escopos estão corretamente associados em:</p>
+<ul class='alts'><li>(A) B31.1 — tubulação de vapor/geração de energia; B31.3 — tubulação de processo (refinarias e plantas químicas); B31.4 — dutos de líquidos; B31.8 — dutos de gás</li><li>(B) B31.1 — dutos de gás; B31.3 — caldeiras; B31.4 — vasos</li><li>(C) B31.3 — tanques de armazenamento; B31.8 — trocadores</li><li>(D) todas tratam apenas de tubulação enterrada</li><li>(E) B31.4 e B31.8 aplicam-se somente a tubulações internas de unidades industriais</li></ul>
+<p><strong>Q109.</strong> Um flange classe 150# em aço A105 tem pressão admissível de cerca de 19,6 bar a 38 °C. Ao se elevar a temperatura de operação, essa pressão admissível:</p>
+<ul class='alts'><li>(A) permanece constante até 400 °C</li><li>(B) diminui, conforme as tabelas de rating pressão-temperatura da ASME B16.5</li><li>(C) aumenta proporcionalmente</li><li>(D) passa a depender apenas do tipo de junta</li><li>(E) só se altera se o flange for de face RTJ</li></ul>
+<p><strong>Q110.</strong> Os tipos de face de flange RF, FF e RTJ correspondem, respectivamente, a:</p>
+<ul class='alts'><li>(A) face plana, face com ressalto e face para anel metálico</li><li>(B) face com ressalto (raised face), face plana (flat face) e face para junta de anel metálico (ring type joint), esta última usada em altas pressões e temperaturas</li><li>(C) face roscada, face flangeada e face torneada</li><li>(D) três variações da mesma face, sem diferença funcional</li><li>(E) faces exclusivas para tubulação de PVC</li></ul>
+<p><strong>Q111.</strong> A junta <strong>espirometálica</strong> (spiral wound) é indicada porque:</p>
+<ul class='alts'><li>(A) é a mais barata para serviço de água fria de baixa pressão</li><li>(B) combina fitas metálicas e material de enchimento, com boa recuperação elástica frente a ciclos térmicos e de pressão, sendo padrão em serviços de hidrocarbonetos</li><li>(C) dispensa aperto controlado dos parafusos</li><li>(D) é usada exclusivamente em flanges de face plana</li><li>(E) não pode ser usada acima de 100 °C</li></ul>
+<p><strong>Q112.</strong> Sobre os tipos de ligação em tubulações industriais, é correto afirmar que:</p>
+<ul class='alts'><li>(A) a solda de topo (butt weld) é a preferida para diâmetros de 2&quot; e acima em serviços críticos, por sua resistência e ausência de frestas</li><li>(B) a ligação roscada é a mais indicada para serviços com hidrogênio a alta pressão</li><li>(C) a solda de encaixe (socket weld) é preferida para grandes diâmetros</li><li>(D) flanges devem ser usados em toda a extensão da linha</li><li>(E) a ligação por ponta e bolsa é padrão em refinarias</li></ul>
+<p><strong>Q113.</strong> Em um desenho <strong>isométrico</strong> de tubulação, espera-se encontrar:</p>
+<ul class='alts'><li>(A) apenas a planta baixa da unidade</li><li>(B) o traçado tridimensional sem escala, com cotas, indicação do norte, numeração da linha, elevações, tipo de suportes e a lista de materiais (bill of material)</li><li>(C) o balanço de massa e energia do processo</li><li>(D) a curva característica das bombas</li><li>(E) o diagrama unifilar elétrico</li></ul>
+<p><strong>Q114.</strong> No suporte de tubulações sujeitas a grandes deslocamentos verticais por dilatação térmica, o dispositivo indicado é:</p>
+<ul class='alts'><li>(A) o suporte rígido soldado</li><li>(B) o suporte de mola (spring hanger/variable ou constant support), que sustenta a carga permitindo o deslocamento vertical</li><li>(C) o batente axial (stop)</li><li>(D) a guia lateral</li><li>(E) o berço fixo de concreto</li></ul>
+<p><strong>Q115.</strong> O material ASTM <strong>A106 Grau B</strong> é tipicamente especificado para:</p>
+<ul class='alts'><li>(A) tubulação de aço-carbono sem costura para serviços em alta temperatura</li><li>(B) tubulação de aço inoxidável austenítico</li><li>(C) tubulação de baixa temperatura com requisito de impacto</li><li>(D) tanques de armazenamento atmosférico</li><li>(E) tubulação de polietileno</li></ul>
+<p><strong>Q116.</strong> Para serviços em <strong>baixa temperatura</strong> (criogênicos ou abaixo de −45 °C), com exigência de tenacidade ao impacto, especifica-se tipicamente:</p>
+<ul class='alts'><li>(A) ASTM A106 Gr. B</li><li>(B) ASTM A333 Gr. 6 (aço-carbono para baixa temperatura) ou aços inoxidáveis austeníticos, por manterem tenacidade sem transição dúctil-frágil</li><li>(C) ASTM A53 Gr. A</li><li>(D) ferro fundido cinzento</li><li>(E) aço-carbono comum sem ensaio Charpy</li></ul>
+<p><strong>Q117.</strong> A diferença entre um PFD (fluxograma de processo) e um P&amp;ID (fluxograma de engenharia) é que:</p>
+<ul class='alts'><li>(A) o PFD apresenta os principais equipamentos, correntes e balanços de massa e energia, enquanto o P&amp;ID detalha todas as linhas, instrumentos, válvulas, intertravamentos e especificações</li><li>(B) o P&amp;ID é uma versão simplificada do PFD</li><li>(C) o PFD contém a numeração de todos os instrumentos</li><li>(D) ambos são idênticos, mudando apenas a escala</li><li>(E) o P&amp;ID trata apenas de instrumentação elétrica</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 14</summary>
+<p><strong>Q106 — (B).</strong> OD constante por NPS é o que permite usar os mesmos acessórios, flanges e biselamento. Ex.: NPS 6&quot; tem OD 168,3 mm em qualquer Schedule. Sch 40, 80, 160, STD, XS e XXS são as designações mais cobradas.</p>
+<p><strong>Q107 — (B).</strong> Y ≈ 0,4 para aços ferríticos até 480 °C, crescendo com a temperatura. Já <strong>W</strong> é o fator de redução de resistência da junta soldada e <strong>E</strong> o fator de qualidade da junta longitudinal. À espessura calculada somam-se corrosão, erosão e a tolerância de fabricação (geralmente 12,5 %).</p>
+<p><strong>Q108 — (A).</strong> Regra prática: <strong>B31.4 = líquido, B31.8 = gás</strong> (ambos para dutos de transporte, o mundo Transpetro); <strong>B31.3 = dentro da planta</strong>; <strong>B31.1 = utilidades e vapor</strong>; B31.5 = refrigeração; B31.9 = predial.</p>
+<p><strong>Q109 — (B).</strong> As tabelas de rating do B16.5 mostram a queda com a temperatura — um 150# perde mais da metade da capacidade a 400 °C. É por isso que muitos serviços quentes já partem de 300#.</p>
+<p><strong>Q110 — (B).</strong> RF é o padrão geral; FF é usado com flanges de ferro fundido ou não metálicos (evita flexão do flange); RTJ é para alta pressão/temperatura (classes 900# e acima), com vedação metal-metal por deformação do anel.</p>
+<p><strong>Q111 — (B).</strong> A espirometálica exige <strong>face RF ou RTJ</strong> e aperto controlado (torquímetro/tensionador), com sequência cruzada. Juntas de amianto foram banidas; os substitutos são grafite flexível e PTFE expandido.</p>
+<p><strong>Q112 — (A).</strong> Socket weld é usada até cerca de 1½&quot; (cria fresta, inadequada para serviços corrosivos e de fadiga severa); a ligação roscada é limitada a baixa pressão e serviços não perigosos — nunca para hidrogênio ou H₂S.</p>
+<p><strong>Q113 — (B).</strong> O isométrico é o documento de campo para pré-fabricação de spools e montagem. Não é desenhado em escala, mas as cotas são cotadas com precisão.</p>
+<p><strong>Q114 — (B).</strong> Mola variável (variação de carga ≤ 25 %) para deslocamentos moderados; suporte de <strong>carga constante</strong> quando a variação de esforço no bocal do equipamento precisa ser praticamente nula. <strong>Snubber</strong> (amortecedor) resiste apenas a cargas dinâmicas, permitindo o movimento térmico lento.</p>
+<p><strong>Q115 — (A).</strong> A106 Gr. B = tubo sem costura de aço-carbono, o &quot;cavalo de batalha&quot; de refinarias. <strong>A53</strong> admite costura e é para serviços menos severos; <strong>API 5L</strong> é a norma dos tubos de linha (dutos), com graus X42, X60, X65, X70.</p>
+<p><strong>Q116 — (B).</strong> A transição dúctil-frágil é o conceito central: aços ferríticos (CCC) perdem tenacidade a frio; austeníticos (CFC) não apresentam essa transição. Por isso a Charpy é exigida nesses serviços.</p>
+<p><strong>Q117 — (A).</strong> Sequência de documentos de projeto: BFD → PFD → <strong>P&amp;ID</strong> → plantas de arranjo e isométricos → lista de linhas e data sheets.</p>
+</details>
+<hr>
+<h2 id='d3-15-sms-e-segurança-de-processo'>15. SMS e Segurança de Processo</h2>
+<p><strong>Q118.</strong> A técnica <strong>HAZOP</strong> (Hazard and Operability Study) baseia-se em:</p>
+<ul class='alts'><li>(A) cálculo probabilístico de falhas de componentes eletrônicos</li><li>(B) aplicação de palavras-guia (não/nenhum, mais, menos, reverso, também, outro) a parâmetros de processo em cada nó, identificando desvios, causas, consequências e salvaguardas</li><li>(C) inspeção visual dos equipamentos em campo</li><li>(D) análise química dos produtos</li><li>(E) medição de vibração das máquinas rotativas</li></ul>
+<p><strong>Q119.</strong> Na análise por <strong>camadas de proteção (LOPA)</strong>, a ordem correta das camadas, da mais interna (prevenção) para a mais externa (mitigação), é:</p>
+<ul class='alts'><li>(A) projeto inerentemente seguro → controle básico de processo (BPCS) → alarmes e ação do operador → sistema instrumentado de segurança (SIS) → alívio/despressurização → contenção física → resposta a emergência</li><li>(B) resposta a emergência → SIS → BPCS → projeto</li><li>(C) EPI → SIS → BPCS</li><li>(D) alarmes → projeto → contenção</li><li>(E) apenas o SIS constitui camada de proteção válida</li></ul>
+<p><strong>Q120.</strong> Um sistema instrumentado de segurança classificado como <strong>SIL 2</strong> possui probabilidade média de falha sob demanda (PFD_avg) na faixa de:</p>
+<ul class='alts'><li>(A) 10⁻¹ a 1</li><li>(B) 10⁻² a 10⁻¹</li><li>(C) 10⁻³ a 10⁻²</li><li>(D) 10⁻⁵ a 10⁻⁴</li><li>(E) 10⁻⁷ a 10⁻⁶</li></ul>
+<p><strong>Q121.</strong> A norma <strong>API RP 14C</strong> trata de:</p>
+<ul class='alts'><li>(A) análise, projeto, instalação e teste dos sistemas de segurança de processo em plataformas offshore de produção, com base na análise de cada componente e seus dispositivos de proteção primária e secundária</li><li>(B) inspeção de tanques de armazenamento</li><li>(C) soldagem de dutos</li><li>(D) qualificação de soldadores</li><li>(E) proteção catódica de estruturas submersas</li></ul>
+<p><strong>Q122.</strong> Na hierarquia de controle de riscos ocupacionais, a ordem de prioridade correta é:</p>
+<ul class='alts'><li>(A) EPI → controles administrativos → controles de engenharia → substituição → eliminação</li><li>(B) eliminação → substituição → controles de engenharia → controles administrativos → EPI</li><li>(C) controles administrativos → EPI → eliminação</li><li>(D) substituição → EPI → eliminação</li><li>(E) todos possuem a mesma prioridade</li></ul>
+<p><strong>Q123.</strong> O procedimento de <strong>bloqueio e etiquetagem (LOTO)</strong> em uma intervenção de manutenção tem por finalidade:</p>
+<ul class='alts'><li>(A) registrar o horário de início da tarefa para fins de apontamento</li><li>(B) garantir o isolamento e a dissipação de todas as fontes de energia perigosas (elétrica, mecânica, hidráulica, pneumática, térmica, química e potencial), impedindo a reenergização acidental</li><li>(C) identificar o responsável pelo custo da ordem de serviço</li><li>(D) substituir a permissão de trabalho</li><li>(E) sinalizar apenas equipamentos elétricos de alta tensão</li></ul>
+<p><strong>Q124.</strong> Na classificação de áreas para atmosferas explosivas, a <strong>Zona 1</strong> corresponde ao local onde:</p>
+<ul class='alts'><li>(A) a atmosfera explosiva está presente de forma contínua ou por longos períodos</li><li>(B) é provável a ocorrência de atmosfera explosiva em condições normais de operação</li><li>(C) a ocorrência de atmosfera explosiva é improvável e, se ocorrer, é de curta duração</li><li>(D) não há qualquer possibilidade de atmosfera explosiva</li><li>(E) só circulam equipamentos elétricos de baixa tensão</li></ul>
+<p><strong>Q125.</strong> O sistema de <strong>despressurização de emergência (blowdown)</strong> de uma unidade de processo tem por objetivo:</p>
+<ul class='alts'><li>(A) aumentar a produção durante paradas</li><li>(B) reduzir rapidamente o inventário e a pressão dos equipamentos, encaminhando o fluido ao sistema de tocha (flare), limitando a duração da exposição ao fogo e o volume liberado em caso de vazamento</li><li>(C) resfriar o óleo lubrificante das máquinas</li><li>(D) purgar o ar dos vasos antes da partida</li><li>(E) substituir as válvulas de segurança</li></ul>
+<p><strong>Q126.</strong> A <strong>Análise de Árvore de Falhas (FTA)</strong> caracteriza-se por ser:</p>
+<ul class='alts'><li>(A) indutiva, partindo de uma falha inicial para as consequências</li><li>(B) dedutiva, partindo de um evento topo indesejado e desdobrando as causas por portas lógicas E/OU até os eventos básicos</li><li>(C) puramente qualitativa, sem possibilidade de quantificação</li><li>(D) aplicável apenas a sistemas elétricos</li><li>(E) equivalente ao HAZOP em método e resultado</li></ul>
+<p><strong>Q127.</strong> Em um incêndio envolvendo derramamento de hidrocarboneto líquido (classe B), o agente extintor mais adequado é:</p>
+<ul class='alts'><li>(A) água em jato pleno</li><li>(B) espuma mecânica (AFFF) ou pó químico, que atuam por abafamento/quebra da reação em cadeia</li><li>(C) areia seca exclusivamente</li><li>(D) gás inerte apenas em ambiente aberto</li><li>(E) água pressurizada com aditivo ácido</li></ul>
+<p><strong>Q128.</strong> A investigação de acidentes por <strong>Análise de Causa Raiz (RCA)</strong> difere da simples identificação da causa imediata porque:</p>
+<ul class='alts'><li>(A) atribui a responsabilidade individual pelo evento</li><li>(B) busca as falhas latentes de sistema (projeto, procedimento, treinamento, gestão) que permitiram o evento, gerando ações que impeçam a recorrência</li><li>(C) limita-se a registrar o dano material</li><li>(D) baseia-se apenas no depoimento do operador</li><li>(E) dispensa a análise da sequência de eventos</li></ul>
+<p><strong>Q129.</strong> Um vaso de processo é protegido por PSV que descarrega para a tocha. O dimensionamento dessa PSV para o cenário de <strong>fogo externo</strong> considera:</p>
+<ul class='alts'><li>(A) apenas a vazão normal de operação</li><li>(B) o calor absorvido pela superfície molhada exposta ao incêndio, que vaporiza o inventário e determina a vazão de alívio, admitindo-se acumulação de 21 %</li><li>(C) a pressão atmosférica local somente</li><li>(D) a vazão da bomba de carga da unidade</li><li>(E) a temperatura ambiente média anual</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 15</summary>
+<p><strong>Q118 — (B).</strong> HAZOP é qualitativo, feito em equipe multidisciplinar sobre P&amp;IDs divididos em <strong>nós</strong>. Parâmetros típicos: vazão, pressão, temperatura, nível, composição. Diferencia-se da <strong>APP/APR</strong> (preliminar, sem P&amp;ID detalhado) e do <strong>What-If</strong> (menos estruturado).</p>
+<p><strong>Q119 — (A).</strong> Quanto mais interna a camada, mais eficaz e barata. Fundamento do <strong>projeto inerentemente mais seguro</strong> (Kletz): minimizar, substituir, moderar, simplificar.</p>
+<p><strong>Q120 — (C).</strong> Faixas para modo de baixa demanda: SIL 1 = 10⁻²–10⁻¹; <strong>SIL 2 = 10⁻³–10⁻²</strong>; SIL 3 = 10⁻⁴–10⁻³; SIL 4 = 10⁻⁵–10⁻⁴. A redução de risco é o inverso da PFD (SIL 2 ⇒ fator de 100 a 1.000).</p>
+<p><strong>Q121 — (A).</strong> A API 14C usa <strong>SAFE charts</strong> (Safety Analysis Function Evaluation) e tabelas de análise por componente (vaso, bomba, compressor, trocador, linha), definindo sensores e dispositivos como PSH, PSL, LSH, LSL, TSH, PSV, FSV. Tema recorrente para Transpetro/Petrobras offshore.</p>
+<p><strong>Q122 — (B).</strong> Sequência clássica (NR-01/NR-09 e boa prática internacional). EPI é o <strong>último</strong> recurso porque depende do comportamento humano e falha silenciosamente.</p>
+<p><strong>Q123 — (B).</strong> LOTO exige ainda o <strong>teste de energia zero</strong> (tentar acionar após o bloqueio) e cadeado individual de cada executante. Em processo, complementa-se com raqueteamento (blind) e drenagem/purga.</p>
+<p><strong>Q124 — (B).</strong> Zona 0 = contínua/longos períodos; <strong>Zona 1 = provável em operação normal</strong>; Zona 2 = improvável e de curta duração. Equipamentos: Ex ia (segurança intrínseca) para Zona 0; Ex d (à prova de explosão) e Ex e (segurança aumentada) para Zona 1; Ex n para Zona 2.</p>
+<p><strong>Q125 — (B).</strong> A referência de projeto usual é despressurizar até 6,9 bar (100 psig) ou 50 % da pressão de projeto em <strong>15 minutos</strong> (API 521). Complementa o alívio por PSV, que protege o equipamento, mas não reduz o inventário.</p>
+<p><strong>Q126 — (B).</strong> FTA é <strong>dedutiva</strong> (topo → causas) e quantificável com taxas de falha; <strong>FMEA</strong> e a árvore de eventos são <strong>indutivas</strong> (causa → efeitos). O bowtie combina as duas em torno do evento topo.</p>
+<p><strong>Q127 — (B).</strong> Classes: <strong>A</strong> sólidos comuns (resfriamento com água); <strong>B</strong> líquidos inflamáveis (abafamento com espuma/pó/CO₂); <strong>C</strong> equipamento elétrico energizado (agente não condutivo); <strong>D</strong> metais pirofóricos (pó especial). Água em jato pleno sobre hidrocarboneto espalha o fogo; água só entra como <strong>neblina</strong> para resfriamento e proteção de equipamentos vizinhos.</p>
+<p><strong>Q128 — (B).</strong> Ferramentas de apoio: 5 Porquês, Ishikawa (6M), diagrama de árvore lógica, modelo do queijo suíço de Reason. Foco em <strong>sistema</strong>, não em culpado.</p>
+<p><strong>Q129 — (B).</strong> API 521: Q = 21.000·F·A^0,82 (unidades imperiais) para superfície molhada com drenagem adequada. Fogo é quase sempre o cenário governante para vasos com líquido.</p>
+</details>
+<hr>
+<h2 id='d3-16-inglês-técnico'>16. Inglês Técnico</h2>
+<blockquote>Texto-base para as questões Q130 a Q133: <em>&quot;Centrifugal pumps must never be operated for extended periods against a closed discharge valve. Under such conditions, the energy supplied by the driver is converted into heat, which raises the temperature of the trapped liquid. If the liquid vaporizes, the impeller may be severely damaged and the mechanical seal will fail. For this reason, a minimum flow line is usually provided, routing part of the discharge back to the suction vessel. In addition, pumps handling hazardous fluids shall be fitted with seals complying with API 682, since packing allows a controlled amount of leakage which is unacceptable in such services.&quot;</em></blockquote>
+<p><strong>Q130.</strong> According to the text, operating a centrifugal pump against a closed discharge valve is dangerous because:</p>
+<ul class='alts'><li>(A) the pump will run dry and lose its prime immediately</li><li>(B) the energy supplied is converted into heat, which may vaporize the trapped liquid</li><li>(C) the motor will always trip on overcurrent</li><li>(D) the suction pressure becomes negative</li><li>(E) the discharge piping collapses</li></ul>
+<p><strong>Q131.</strong> In the text, the expression &quot;shall be fitted with&quot; is closest in meaning to:</p>
+<ul class='alts'><li>(A) may be replaced by</li><li>(B) must be equipped with</li><li>(C) should be removed from</li><li>(D) can be compared to</li><li>(E) will be tested against</li></ul>
+<p><strong>Q132.</strong> According to the text, packing (engaxetamento) is unacceptable for hazardous services because it:</p>
+<ul class='alts'><li>(A) requires no maintenance at all</li><li>(B) allows a controlled amount of leakage</li><li>(C) increases the pump efficiency</li><li>(D) prevents any kind of leakage</li><li>(E) replaces the minimum flow line</li></ul>
+<p><strong>Q133.</strong> The purpose of the minimum flow line described in the text is to:</p>
+<ul class='alts'><li>(A) increase the discharge pressure of the pump</li><li>(B) route part of the discharge back to the suction vessel, ensuring a minimum flow through the pump</li><li>(C) drain the pump casing during maintenance</li><li>(D) supply cooling water to the bearings</li><li>(E) measure the flow rate delivered by the pump</li></ul>
+<p><strong>Q134.</strong> In maintenance reports, the term <strong>&quot;shutdown&quot;</strong> refers to:</p>
+<ul class='alts'><li>(A) a scheduled or emergency stoppage of a unit or equipment</li><li>(B) a reduction in the operating pressure</li><li>(C) the start-up procedure of a plant</li><li>(D) the replacement of a lubricant</li><li>(E) an increase in production rate</li></ul>
+<p><strong>Q135.</strong> The mechanical component described as &quot;a thin sheet of deformable material placed between two flanges to prevent leakage&quot; is a:</p>
+<ul class='alts'><li>(A) bearing</li><li>(B) gasket</li><li>(C) shaft</li><li>(D) coupling</li><li>(E) bushing</li></ul>
+<p><strong>Q136.</strong> Choose the alternative in which all the words refer to <strong>piping components</strong>:</p>
+<ul class='alts'><li>(A) elbow, tee, reducer, flange</li><li>(B) impeller, shaft, bearing, gasket</li><li>(C) blade, nozzle, rotor, stator</li><li>(D) crankshaft, piston, valve, ring</li><li>(E) baffle, tube sheet, shell, channel</li></ul>
+<p><strong>Q137.</strong> In the sentence &quot;The vessel <strong>shall be</strong> hydrostatically tested before commissioning&quot;, the modal verb &quot;shall&quot; indicates:</p>
+<ul class='alts'><li>(A) a possibility</li><li>(B) a mandatory requirement</li><li>(C) a recommendation that may be waived</li><li>(D) a past habit</li><li>(E) an ability</li></ul>
+<p><strong>Q138.</strong> The technical term &quot;<strong>wall thickness</strong>&quot; is best translated into Portuguese as:</p>
+<ul class='alts'><li>(A) rugosidade da parede</li><li>(B) espessura de parede</li><li>(C) largura da chapa</li><li>(D) altura do costado</li><li>(E) diâmetro nominal</li></ul>
+<p><strong>Q139.</strong> In an inspection report, the sentence &quot;Severe <strong>pitting</strong> was found on the inner surface of the shell&quot; indicates the occurrence of:</p>
+<ul class='alts'><li>(A) corrosão por pites (alvéolos localizados)</li><li>(B) trincas de fadiga</li><li>(C) desgaste abrasivo uniforme</li><li>(D) deformação plástica generalizada</li><li>(E) desalinhamento do eixo</li></ul>
+<p><strong>Q140.</strong> Read the sentence: &quot;Should the NPSH available fall below the NPSH required, cavitation is likely to occur.&quot; This sentence expresses:</p>
+<ul class='alts'><li>(A) a certainty about a past event</li><li>(B) a conditional situation and its probable consequence</li><li>(C) an obligation imposed by a code</li><li>(D) a prohibition</li><li>(E) a recommendation already implemented</li></ul>
+<details class='gab'><summary>Gabarito comentado — Bloco 16</summary>
+<p><strong>Q130 — (B).</strong> Resposta literal no texto: <em>&quot;the energy supplied by the driver is converted into heat&quot;</em>. As demais alternativas trazem informações não mencionadas — armadilha clássica de interpretação da Cesgranrio.</p>
+<p><strong>Q131 — (B).</strong> &quot;Shall be fitted with&quot; = deve ser equipado com. <strong>Fit</strong> aqui é &quot;instalar/equipar&quot;, não &quot;caber&quot;.</p>
+<p><strong>Q132 — (B).</strong> <em>&quot;packing allows a controlled amount of leakage which is unacceptable&quot;</em>. A alternativa (D) inverte o sentido.</p>
+<p><strong>Q133 — (B).</strong> <em>&quot;routing part of the discharge back to the suction vessel&quot;</em>.</p>
+<p><strong>Q134 — (A).</strong> Vocabulário essencial: <strong>shutdown</strong> (parada), <strong>start-up</strong> (partida), <strong>turnaround</strong> (parada geral programada), <strong>outage</strong> (indisponibilidade), <strong>overhaul</strong> (revisão geral).</p>
+<p><strong>Q135 — (B).</strong> <strong>Gasket</strong> = junta de vedação. Não confundir com <strong>packing</strong> (gaxeta) nem com <strong>seal</strong> (selo). Outros: <strong>bearing</strong> = mancal/rolamento; <strong>shaft</strong> = eixo; <strong>coupling</strong> = acoplamento; <strong>bushing</strong> = bucha.</p>
+<p><strong>Q136 — (A).</strong> Elbow (curva/joelho), tee (tê), reducer (redução), flange (flange). A opção (B) traz peças de bomba; (C), de turbina; (D), de motor alternativo; (E), de trocador casco e tubos — todas listas úteis para memorizar.</p>
+<p><strong>Q137 — (B).</strong> Em normas técnicas (ASME, API), <strong>shall</strong> = obrigatório; <strong>should</strong> = recomendado; <strong>may</strong> = permitido/opcional; <strong>can</strong> = capacidade. Distinção muito cobrada.</p>
+<p><strong>Q138 — (B).</strong> Wall thickness = espessura de parede. <strong>Roughness</strong> = rugosidade; <strong>width</strong> = largura; <strong>height</strong> = altura.</p>
+<p><strong>Q139 — (A).</strong> <strong>Pitting</strong> = corrosão por pites/alveolar. Outros termos de relatório: <strong>crack</strong> (trinca), <strong>dent</strong> (mossa), <strong>gouge</strong> (sulco), <strong>scale</strong> (carepa/incrustação), <strong>leak</strong> (vazamento), <strong>wear</strong> (desgaste), <strong>misalignment</strong> (desalinhamento).</p>
+<p><strong>Q140 — (B).</strong> &quot;Should the NPSH available fall...&quot; é uma inversão condicional equivalente a &quot;If the NPSH available should fall...&quot;. &quot;Is likely to occur&quot; indica probabilidade, não certeza.</p>
+</details></section>
+<section class='doc' id='d4'><h1 id='d4-questões-discursivas-e-de-cálculo-resolvidas-passo-a-passo'>Questões Discursivas e de Cálculo — Resolvidas Passo a Passo</h1>
+<h2 id='d4-petrobras-transpetro-engenheiro-mecânico'>Petrobras / Transpetro — Engenheiro Mecânico</h2>
+<blockquote>Doze problemas no formato &quot;prova discursiva / questão de cálculo&quot;, com resolução completa e comentário de projeto ao final de cada um. Resolva no papel antes de conferir — o objetivo aqui é treinar o <strong>encadeamento</strong>, não decorar resultado.</blockquote>
+<hr>
+<h2 id='d4-p1-dimensionamento-de-vaso-de-pressão-asme-viii-div-1'>P1 — Dimensionamento de vaso de pressão (ASME VIII Div. 1)</h2>
+<p><strong>Enunciado.</strong> Um vaso cilíndrico vertical, com diâmetro interno de 1.500 mm e tampos elípticos 2:1, opera com pressão de projeto de 1,2 MPa a 150 °C. O material é SA-516 Gr. 70 (S = 138 MPa na temperatura de projeto), a junta longitudinal é do Tipo 1 com radiografia por pontos (E = 0,85) e a sobreespessura de corrosão especificada é de 3 mm. Determine: (a) a espessura requerida do costado; (b) a espessura requerida do tampo; (c) a PMTA do vaso considerando chapa comercial de 12,7 mm no estado corroído; (d) a pressão do teste hidrostático.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Costado — tensão circunferencial</strong></p>
+<p>t = P·R / (S·E − 0,6·P)</p>
+<ul><li>P = 1,2 MPa; R = 750 mm; S·E = 138 × 0,85 = 117,3 MPa</li></ul>
+<p>t = (1,2 × 750) / (117,3 − 0,6 × 1,2) = 900 / 116,58 = <strong>7,72 mm</strong></p>
+<p>Somando a sobreespessura de corrosão: 7,72 + 3,0 = <strong>10,72 mm</strong> ⇒ adota-se chapa comercial de <strong>12,7 mm (½&quot;)</strong>.</p>
+<p><strong>(b) Tampo elíptico 2:1</strong></p>
+<p>t = P·D / (2·S·E − 0,2·P) = (1,2 × 1.500) / (2 × 117,3 − 0,2 × 1,2) t = 1.800 / 234,36 = <strong>7,68 mm</strong> ⇒ com corrosão, 10,68 mm ⇒ chapa de <strong>12,7 mm</strong></p>
+<p><strong>(c) PMTA no estado corroído</strong></p>
+<p>Espessura disponível: t = 12,7 − 3,0 = 9,7 mm</p>
+<p>P = S·E·t / (R + 0,6·t) = (117,3 × 9,7) / (750 + 0,6 × 9,7) P = 1.137,8 / 755,82 = <strong>1,51 MPa</strong> (≈ 15,4 kgf/cm²)</p>
+<p><strong>(d) Teste hidrostático</strong></p>
+<p>P_teste = 1,3 × PMTA × (S_teste/S_projeto) ≈ 1,3 × 1,51 × 1,0 = <strong>1,96 MPa</strong></p>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>A espessura do tampo elíptico 2:1 ficou praticamente igual à do costado — é justamente por isso que ele é o tampo padrão na indústria: eficiência estrutural quase de hemisférico com fabricação bem mais barata. Repare também que a PMTA (1,51 MPa) ficou acima da pressão de projeto (1,2 MPa) por causa do arredondamento para a chapa comercial; essa &quot;folga&quot; é real e pode ser usada para ajustar o set da válvula de segurança, desde que documentada no prontuário.</p>
+<hr>
+<h2 id='d4-p2-seleção-e-verificação-de-bomba-centrífuga'>P2 — Seleção e verificação de bomba centrífuga</h2>
+<p><strong>Enunciado.</strong> Uma bomba deve transferir 120 m³/h de água a 80 °C (ρ = 972 kg/m³; p_v = 47,4 kPa) de um tanque atmosférico cujo nível está 2 m <strong>acima</strong> do eixo da bomba. A perda de carga na sucção é 1,2 m e, no recalque, o desnível é de 25 m com 8 m de perda. O rendimento total da bomba é 72 % e o NPSH requerido no ponto de operação é 5,0 m. Determine a AMT, o NPSH disponível, avalie o risco de cavitação e calcule a potência de acionamento.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Altura manométrica total</strong></p>
+<p>AMT = H_geométrica + Σh_f = 25 + (1,2 + 8,0) = <strong>34,2 m</strong></p>
+<p><strong>(b) NPSH disponível</strong></p>
+<p>NPSH_d = (p_atm − p_v)/(ρ·g) + h_sucção − h_f,sucção</p>
+<ul class='alts'><li>(101.300 − 47.400) / (972 × 9,81) = 53.900 / 9.535 = 5,65 m</li><li>NPSH_d = 5,65 + 2,0 − 1,2 = <strong>6,45 m</strong></li></ul>
+<p><strong>(c) Verificação de cavitação</strong></p>
+<p>Margem = NPSH_d − NPSH_r = 6,45 − 5,0 = <strong>1,45 m</strong> ⇒ superior ao mínimo usual de 0,5 a 1,0 m ⇒ <strong>instalação adequada</strong>, sem risco de cavitação no ponto nominal.</p>
+<p><strong>(d) Potência de acionamento</strong></p>
+<p>Q = 120/3.600 = 0,0333 m³/s</p>
+<p>P_eixo = ρ·g·Q·H / η = (972 × 9,81 × 0,0333 × 34,2) / 0,72 P_eixo = 10.869 / 0,72 = 15.096 W ≈ <strong>15,1 kW</strong></p>
+<p>Com margem da API 610 (+10 % ou motor comercial imediatamente superior): motor de <strong>18,5 kW</strong>.</p>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>O ponto sensível é a temperatura: a 80 °C a pressão de vapor consome 4,9 m dos 10,4 m de pressão atmosférica. Se o mesmo sistema operasse a 100 °C, p_v ≈ 101,3 kPa e o termo barométrico zeraria — o NPSH_d cairia para 0,8 m e a bomba cavitaria. Por isso bombas de fundo de torre trabalham sempre com coluna de líquido positiva generosa (NPSH_d por gravidade).</p>
+<hr>
+<h2 id='d4-p3-trocador-de-calor-casco-e-tubos'>P3 — Trocador de calor casco e tubos</h2>
+<p><strong>Enunciado.</strong> Um trocador resfria 8 kg/s de óleo (c_p = 2,1 kJ/kg·K) de 120 °C para 60 °C, usando água (c_p = 4,18 kJ/kg·K) que entra a 25 °C e sai a 45 °C, em contracorrente. O coeficiente global de troca é U = 350 W/m²·K. Determine a carga térmica, a vazão de água, a MLDT e a área de troca. Considere depois um arranjo 1-2 (um passe no casco, dois nos tubos) com fator de correção F = 0,90.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Carga térmica</strong></p>
+<p>q = ṁ·c_p·ΔT = 8 × 2,1 × (120 − 60) = <strong>1.008 kW</strong></p>
+<p><strong>(b) Vazão de água</strong></p>
+<p>ṁ_água = q / (c_p·ΔT) = 1.008 / (4,18 × 20) = <strong>12,06 kg/s</strong> (≈ 43,4 t/h)</p>
+<p><strong>(c) MLDT (contracorrente)</strong></p>
+<ul><li>ΔT₁ = 120 − 45 = 75 °C</li><li>ΔT₂ = 60 − 25 = 35 °C</li></ul>
+<p>MLDT = (75 − 35) / ln(75/35) = 40 / 0,7621 = <strong>52,5 °C</strong></p>
+<p><strong>(d) Área — contracorrente pura</strong></p>
+<p>A = q / (U · MLDT) = 1.008.000 / (350 × 52,5) = <strong>54,9 m²</strong></p>
+<p><strong>(e) Área — arranjo 1-2 com F = 0,90</strong></p>
+<p>A = 1.008.000 / (350 × 0,90 × 52,5) = <strong>61,0 m²</strong> (+11 %)</p>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>O fator F pune o arranjo multipasse porque parte do escoamento é, na prática, em corrente paralela. Regra da banca: <strong>F &lt; 0,80 indica arranjo inadequado</strong> — a solução é usar cascos em série ou aumentar o número de cascos. Vale notar também o cruzamento de temperatura (saída da água a 45 °C, acima da saída do óleo a 60 °C? não, aqui não há cruzamento) — quando existe cruzamento real, o arranjo 1-2 é inviável.</p>
+<hr>
+<h2 id='d4-p4-ciclo-rankine-simples'>P4 — Ciclo Rankine simples</h2>
+<p><strong>Enunciado.</strong> Uma turbina recebe vapor a 4 MPa e 400 °C (h₁ = 3.214 kJ/kg; s₁ = 6,769 kJ/kg·K) e descarrega em um condensador a 10 kPa (h_f = 191,8 kJ/kg; h_fg = 2.392,8 kJ/kg; s_f = 0,6493; s_fg = 7,5009; v_f = 0,00101 m³/kg). Considerando turbina e bomba isentrópicas, determine o título na saída da turbina, os trabalhos específicos e o rendimento térmico do ciclo.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Título na exaustão (expansão isentrópica: s₂ = s₁)</strong></p>
+<p>x₂ = (s₁ − s_f)/s_fg = (6,769 − 0,6493)/7,5009 = <strong>0,816</strong></p>
+<p><strong>(b) Entalpia na saída da turbina</strong></p>
+<p>h₂ = h_f + x₂·h_fg = 191,8 + 0,816 × 2.392,8 = <strong>2.144 kJ/kg</strong></p>
+<p><strong>(c) Trabalhos específicos</strong></p>
+<ul><li>Turbina: w_t = h₁ − h₂ = 3.214 − 2.144 = <strong>1.070 kJ/kg</strong></li><li>Bomba: w_b = v_f·(P₂ − P₁) = 0,00101 × (4.000 − 10) = <strong>4,03 kJ/kg</strong></li><li>h₄ = h₃ + w_b = 191,8 + 4,03 = 195,8 kJ/kg</li></ul>
+<p><strong>(d) Calor fornecido na caldeira</strong></p>
+<p>q_in = h₁ − h₄ = 3.214 − 195,8 = <strong>3.018 kJ/kg</strong></p>
+<p><strong>(e) Rendimento térmico</strong></p>
+<p>η = (w_t − w_b)/q_in = (1.070 − 4,03)/3.018 = <strong>35,3 %</strong></p>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>Dois pontos que a banca adora: (i) o trabalho da bomba é <strong>0,4 %</strong> do trabalho da turbina — daí a aproximação usual de desprezá-lo; (ii) o título de 0,816 significa <strong>18 % de umidade</strong> na exaustão, muito acima do limite prático de ~12 %. Isso justificaria <strong>reaquecimento</strong> ou elevação da temperatura de superaquecimento. Note ainda que o rendimento de Carnot entre as mesmas temperaturas seria bem maior — a diferença é o custo termodinâmico de a caldeira aquecer água líquida a baixa temperatura.</p>
+<hr>
+<h2 id='d4-p5-eixo-sob-flexão-e-torção-combinadas'>P5 — Eixo sob flexão e torção combinadas</h2>
+<p><strong>Enunciado.</strong> Um eixo maciço de 60 mm de diâmetro, em aço com S_y = 350 MPa, está submetido simultaneamente a um momento fletor de 1,5 kN·m e a um torque de 2,0 kN·m. Determine as tensões atuantes e o coeficiente de segurança pelos critérios de von Mises e de Tresca.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Tensão normal de flexão</strong></p>
+<p>σ = 32·M/(π·d³) = (32 × 1.500 N·m) / (π × 0,06³) σ = 48.000 / 6,786×10⁻⁴ = <strong>70,7 MPa</strong></p>
+<p><strong>(b) Tensão de cisalhamento por torção</strong></p>
+<p>τ = 16·T/(π·d³) = 32.000 / 6,786×10⁻⁴ = <strong>47,2 MPa</strong></p>
+<p><strong>(c) Critério de von Mises (estado plano com σ e τ)</strong></p>
+<p>σ&#x27; = √(σ² + 3τ²) = √(70,7² + 3 × 47,2²) = √(4.998 + 6.684) = <strong>108,1 MPa</strong></p>
+<p>n = S_y/σ&#x27; = 350/108,1 = <strong>3,24</strong></p>
+<p><strong>(d) Critério de Tresca</strong></p>
+<p>σ&#x27;_Tresca = √(σ² + 4τ²) = √(4.998 + 8.911) = <strong>117,9 MPa</strong></p>
+<p>n = 350/117,9 = <strong>2,97</strong></p>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>Tresca resultou em coeficiente de segurança <strong>menor</strong> (2,97 contra 3,24), confirmando seu caráter mais conservador — a diferença máxima entre os dois critérios é de 15,5 %, e ocorre exatamente em cisalhamento puro. Em um projeto real, esse eixo ainda precisaria ser verificado à <strong>fadiga</strong> (com fator de concentração de tensões nos rasgos de chaveta e mudanças de seção), o que normalmente é mais restritivo que a verificação estática.</p>
+<hr>
+<h2 id='d4-p6-coluna-euler-ou-johnson'>P6 — Coluna: Euler ou Johnson?</h2>
+<p><strong>Enunciado.</strong> Um perfil tubular de aço (D_ext = 114,3 mm, espessura 6,02 mm), com 4 m de comprimento, engastado em uma extremidade e rotulado na outra (L_e = 0,7·L), tem E = 200 GPa e S_y = 250 MPa. Determine a carga crítica de flambagem.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Propriedades geométricas</strong></p>
+<ul><li>d_int = 114,3 − 2 × 6,02 = 102,26 mm</li><li>A = (π/4)(114,3² − 102,26²) = (π/4)(2.607) = <strong>2.048 mm²</strong></li><li>I = (π/64)(114,3⁴ − 102,26⁴) = (π/64)(6,133×10⁷) = <strong>3,010×10⁶ mm⁴</strong></li><li>Raio de giração: r = √(I/A) = √(3,010×10⁶/2.048) = <strong>38,3 mm</strong></li></ul>
+<p><strong>(b) Índice de esbeltez</strong></p>
+<p>L_e = 0,7 × 4.000 = 2.800 mm ⇒ λ = L_e/r = 2.800/38,3 = <strong>73,0</strong></p>
+<p><strong>(c) Esbeltez de transição</strong></p>
+<p>λ_c = √(2π²E/S_y) = √(2 × 9,8696 × 200.000/250) = √15.791 = <strong>125,7</strong></p>
+<p>Como <strong>λ (73,0) &lt; λ_c (125,7)</strong>, a coluna é <strong>intermediária</strong> — a fórmula de Euler <strong>não se aplica</strong> e deve-se usar a parábola de Johnson.</p>
+<p><strong>(d) Johnson</strong></p>
+<p>σ_cr = S_y·[1 − S_y·λ²/(4π²E)] = 250 × [1 − (250 × 5.329)/(4 × 9,8696 × 200.000)] σ_cr = 250 × [1 − 0,1687] = <strong>207,8 MPa</strong></p>
+<p>P_cr = σ_cr · A = 207,8 × 2.048 = <strong>425,5 kN</strong></p>
+<p><strong>(e) Comparação com Euler (uso indevido)</strong></p>
+<p>P_Euler = π²EI/L_e² = (9,8696 × 200.000 × 3,010×10⁶)/2.800² = <strong>758 kN</strong></p>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>Aplicar Euler fora de sua faixa superestimaria a capacidade em <strong>78 %</strong> — erro grave e a favor da insegurança. A regra é sempre calcular λ primeiro e compará-lo com λ_c: λ &gt; λ_c ⇒ Euler (flambagem elástica); λ &lt; λ_c ⇒ Johnson (flambagem inelástica); λ muito baixo ⇒ compressão simples, governada por escoamento.</p>
+<hr>
+<h2 id='d4-p7-perda-de-carga-em-linha-de-recalque'>P7 — Perda de carga em linha de recalque</h2>
+<p><strong>Enunciado.</strong> Uma linha de aço-carbono de 6&quot; Sch 40 (D_int = 154,05 mm; ε = 0,046 mm) com 500 m de comprimento transporta 150 m³/h de água a 20 °C (ν = 1,004×10⁻⁶ m²/s). Determine a velocidade, o regime de escoamento, o fator de atrito e a perda de carga distribuída.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Velocidade</strong></p>
+<ul><li>Q = 150/3.600 = 0,04167 m³/s</li><li>A = (π/4) × 0,15405² = 0,018637 m²</li><li>V = Q/A = <strong>2,24 m/s</strong> (dentro da faixa econômica usual de 1 a 3 m/s)</li></ul>
+<p><strong>(b) Número de Reynolds</strong></p>
+<p>Re = V·D/ν = (2,24 × 0,15405)/1,004×10⁻⁶ = <strong>3,43×10⁵</strong> ⇒ <strong>turbulento</strong></p>
+<p><strong>(c) Rugosidade relativa e fator de atrito (Swamee-Jain)</strong></p>
+<ul><li>ε/D = 0,046/154,05 = 2,99×10⁻⁴</li><li>f = 0,25/[log₁₀(ε/3,7D + 5,74/Re^0,9)]² = 0,25/[log₁₀(1,41×10⁻⁴)]²</li><li>f = 0,25/14,84 = <strong>0,0169</strong></li></ul>
+<p><strong>(d) Perda de carga distribuída (Darcy-Weisbach)</strong></p>
+<p>h_f = f·(L/D)·(V²/2g) = 0,0169 × (500/0,15405) × (2,24²/19,62) h_f = 0,0169 × 3.246 × 0,255 = <strong>≈ 14,0 m</strong></p>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>Duas verificações que a banca cobra em sequência: a <strong>velocidade econômica</strong> (acima de ~3 m/s começa erosão e ruído; abaixo de ~1 m/s há deposição de sólidos) e o efeito quadrático da vazão. Se a vazão fosse 200 m³/h, h_f subiria para ~24 m — quase o dobro, com apenas 33 % a mais de vazão. Faltaria ainda somar as <strong>perdas localizadas</strong> (curvas, válvulas, entradas), normalmente estimadas pelo método dos comprimentos equivalentes e que em linhas curtas podem superar a perda distribuída.</p>
+<hr>
+<h2 id='d4-p8-isolamento-térmico-de-linha-de-vapor'>P8 — Isolamento térmico de linha de vapor</h2>
+<p><strong>Enunciado.</strong> Uma linha de vapor de 6&quot; (D_ext = 168,3 mm), com temperatura de parede de 180 °C, será isolada com lã de rocha (k = 0,045 W/m·K) de 50 mm de espessura. O coeficiente de convecção externo é h = 10 W/m²·K e o ar ambiente está a 30 °C. Calcule a perda de calor por metro de tubo, a temperatura da superfície externa do isolamento e compare com a linha nua.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Resistências térmicas por metro (r₁ = 0,0842 m; r₂ = 0,1342 m)</strong></p>
+<ul><li>Condução no isolamento: R_cond = ln(r₂/r₁)/(2πk) = ln(1,594)/(2π × 0,045) = 0,4664/0,2827 = <strong>1,650 m·K/W</strong></li><li>Convecção externa: R_conv = 1/(h·2π·r₂) = 1/(10 × 0,8432) = <strong>0,119 m·K/W</strong></li><li>R_total = <strong>1,769 m·K/W</strong></li></ul>
+<p><strong>(b) Perda de calor por metro</strong></p>
+<p>q&#x27; = ΔT/R_total = (180 − 30)/1,769 = <strong>84,8 W/m</strong></p>
+<p><strong>(c) Temperatura da superfície externa</strong></p>
+<p>T_sup = T_amb + q&#x27;·R_conv = 30 + 84,8 × 0,119 = <strong>40,1 °C</strong></p>
+<p>Abaixo do limite de 60 °C usualmente adotado para proteção pessoal ⇒ <strong>aprovado</strong>.</p>
+<p><strong>(d) Linha nua (sem isolamento)</strong></p>
+<p>q&#x27; = h·(2π·r₁)·ΔT = 10 × (2π × 0,0842) × 150 = <strong>793 W/m</strong></p>
+<p>Redução obtida com o isolamento: (793 − 84,8)/793 = <strong>89 %</strong></p>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>A resistência dominante é a do isolamento (93 % do total) — por isso a espessura econômica é definida pelo balanço entre custo do material e valor da energia economizada, não pelo coeficiente de convecção. Atenção ao conceito de <strong>raio crítico de isolamento</strong> (r_cr = k/h = 0,045/10 = 4,5 mm): como r₁ = 84,2 mm ≫ r_cr, qualquer acréscimo de isolamento reduz a perda. Em cabos e tubos muito finos isso pode se inverter.</p>
+<hr>
+<h2 id='d4-p9-vida-remanescente-e-intervalo-de-inspeção-api-510'>P9 — Vida remanescente e intervalo de inspeção (API 510)</h2>
+<p><strong>Enunciado.</strong> Um vaso de pressão foi fabricado com chapa de 12,7 mm e tem espessura mínima requerida de 8,0 mm. As medições de espessura por ultrassom no ponto mais crítico foram: 2016 → 12,0 mm; 2020 → 11,0 mm; 2024 → 10,2 mm. Determine as taxas de corrosão de curto e de longo prazo, a vida remanescente e o intervalo máximo até a próxima inspeção interna.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Taxa de corrosão de longo prazo (primeira × última medição)</strong></p>
+<p>TC_LP = (12,0 − 10,2)/(2024 − 2016) = 1,8/8 = <strong>0,225 mm/ano</strong></p>
+<p><strong>(b) Taxa de corrosão de curto prazo (duas últimas medições)</strong></p>
+<p>TC_CP = (11,0 − 10,2)/(2024 − 2020) = 0,8/4 = <strong>0,200 mm/ano</strong></p>
+<p><strong>(c) Taxa adotada</strong></p>
+<p>Adota-se a <strong>maior</strong> entre as duas (critério conservador da API 510): TC = <strong>0,225 mm/ano</strong></p>
+<p><strong>(d) Vida remanescente</strong></p>
+<p>VR = (t_atual − t_mínima)/TC = (10,2 − 8,0)/0,225 = <strong>9,8 anos</strong></p>
+<p><strong>(e) Intervalo até a próxima inspeção interna</strong></p>
+<p>Intervalo = menor valor entre <strong>metade da vida remanescente</strong> e <strong>10 anos</strong>: 9,8/2 = <strong>4,9 anos</strong> ⇒ próxima inspeção interna em <strong>2028</strong> (aproximadamente 4 anos e 11 meses).</p>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>Se a taxa de curto prazo fosse <strong>maior</strong> que a de longo prazo, isso indicaria <strong>aceleração do processo corrosivo</strong> — sinal de mudança de condição operacional (troca de carga, contaminante novo, falha de inibidor) e motivo para investigação, não apenas para recalcular prazo. Repare também que os 3 mm de sobreespessura de corrosão previstos no projeto (12,7 − 8,0 = 4,7 mm de margem total) já foram consumidos em mais da metade.</p>
+<hr>
+<h2 id='d4-p10-confiabilidade-e-disponibilidade-de-sistema'>P10 — Confiabilidade e disponibilidade de sistema</h2>
+<p><strong>Enunciado.</strong> Uma estação de bombeamento tem três bombas idênticas, cada uma com confiabilidade R = 0,90 para uma missão de 1 ano, MTBF de 4.000 h e MTTR de 24 h. Calcule: (a) a confiabilidade do conjunto se as três forem necessárias (série); (b) se apenas uma for necessária (paralelo pleno, 1 de 3); (c) se duas forem necessárias (2 de 3); (d) a disponibilidade inerente de uma bomba; (e) a confiabilidade de uma bomba para 2.000 h de operação, supondo taxa de falha constante.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Sistema em série (todas necessárias)</strong></p>
+<p>R_série = R³ = 0,90³ = <strong>0,729</strong> (72,9 %)</p>
+<p><strong>(b) Paralelo pleno — 1 de 3</strong></p>
+<p>R_paralelo = 1 − (1 − R)³ = 1 − 0,10³ = 1 − 0,001 = <strong>0,999</strong> (99,9 %)</p>
+<p><strong>(c) Redundância parcial — 2 de 3</strong></p>
+<p>R = 3·R²·(1 − R) + R³ = 3 × 0,81 × 0,10 + 0,729 = 0,243 + 0,729 = <strong>0,972</strong> (97,2 %)</p>
+<p><strong>(d) Disponibilidade inerente</strong></p>
+<p>A = MTBF/(MTBF + MTTR) = 4.000/(4.000 + 24) = <strong>0,9940</strong> (99,40 %)</p>
+<p><strong>(e) Confiabilidade para 2.000 h (distribuição exponencial)</strong></p>
+<ul><li>λ = 1/MTBF = 1/4.000 = 2,5×10⁻⁴ falhas/h</li><li>R(t) = e^(−λt) = e^(−2,5×10⁻⁴ × 2.000) = e^(−0,5) = <strong>0,6065</strong> (60,7 %)</li></ul>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>A comparação entre (a), (b) e (c) é o argumento quantitativo da <strong>redundância</strong>: sair de série para 1-de-3 elevou a confiabilidade de 72,9 % para 99,9 %. Na prática, o ganho real é menor porque existem <strong>falhas de causa comum</strong> (mesma linha de sucção, mesmo painel elétrico, mesmo erro de manutenção) que atingem as três bombas simultaneamente — é isso que o fator beta do modelo de causa comum captura. Note ainda que R(MTBF) = e⁻¹ = 36,8 %: um equipamento tem apenas 37 % de chance de sobreviver até o seu próprio MTBF, resultado contraintuitivo bastante cobrado.</p>
+<hr>
+<h2 id='d4-p11-compressor-alternativo-eficiência-volumétrica-e-estágios'>P11 — Compressor alternativo: eficiência volumétrica e estágios</h2>
+<p><strong>Enunciado.</strong> Um compressor alternativo aspira ar a 1 bar e 300 K e descarrega a 7 bar. O expoente politrópico é n = 1,35, o espaço morto vale 6 % e o volume deslocado é de 0,05 m³ por ciclo, a 300 rpm (R_ar = 0,287 kJ/kg·K). Determine: (a) a eficiência volumétrica; (b) a vazão aspirada; (c) a temperatura de descarga; (d) o trabalho específico; (e) o ganho ao dividir em dois estágios com resfriamento intermediário.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Eficiência volumétrica</strong></p>
+<p>η_v = 1 − c·[(P₂/P₁)^(1/n) − 1] = 1 − 0,06 × [7^0,741 − 1] 7^0,741 = 4,23 ⇒ η_v = 1 − 0,06 × 3,23 = <strong>0,806 (80,6 %)</strong></p>
+<p><strong>(b) Vazão aspirada</strong></p>
+<p>Q = V_deslocado × η_v × N = 0,05 × 0,806 × 300 = <strong>12,1 m³/min</strong></p>
+<p><strong>(c) Temperatura de descarga</strong></p>
+<p>T₂ = T₁·(P₂/P₁)^((n−1)/n) = 300 × 7^0,259 = 300 × 1,656 = <strong>497 K ≈ 224 °C</strong></p>
+<p><strong>(d) Trabalho específico politrópico</strong></p>
+<p>w = [n/(n−1)]·R·T₁·[(P₂/P₁)^((n−1)/n) − 1] w = 3,857 × 0,287 × 300 × (1,656 − 1) = 3,857 × 86,1 × 0,656 = <strong>218 kJ/kg</strong></p>
+<p><strong>(e) Dois estágios com intercooler</strong></p>
+<p>Pressão intermediária ótima: P_i = √(P₁·P₂) = √(1 × 7) = <strong>2,65 bar</strong> (razão de compressão igual em cada estágio: 2,65)</p>
+<ul><li>T saída de cada estágio: 300 × 2,65^0,259 = 300 × 1,287 = <strong>386 K ≈ 113 °C</strong></li><li>w_total = 2 × 3,857 × 86,1 × (1,287 − 1) = <strong>191 kJ/kg</strong></li></ul>
+<p>Economia de trabalho: (218 − 191)/218 = <strong>12,4 %</strong></p>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>Além da economia de 12,4 % de energia, o ganho decisivo é a <strong>temperatura de descarga</strong>: cair de 224 °C para 113 °C mantém o óleo lubrificante dentro da faixa segura (o limite prático típico é 135–150 °C, acima do qual há risco de carbonização das válvulas e até de incêndio no cilindro). Esse é o motivo real de se estagiar a compressão, mais até que o rendimento.</p>
+<hr>
+<h2 id='d4-p12-soldabilidade-carbono-equivalente-e-procedimento'>P12 — Soldabilidade: carbono equivalente e procedimento</h2>
+<p><strong>Enunciado.</strong> Um tubo de aço-carbono ligado deve ser soldado em campo. A análise química informa: C = 0,22 %; Mn = 1,20 %; Cr = 0,15 %; Mo = 0,05 %; V = 0 %; Ni = 0,10 %; Cu = 0,20 %. A espessura é de 25 mm e o serviço é com H₂S úmido. Avalie a soldabilidade e proponha os cuidados de procedimento.</p>
+<h3 id='d4-resolução'>Resolução</h3>
+<p><strong>(a) Carbono equivalente (fórmula do IIW)</strong></p>
+<p>CE = C + Mn/6 + (Cr + Mo + V)/5 + (Ni + Cu)/15</p>
+<p>CE = 0,22 + 1,20/6 + (0,15 + 0,05 + 0)/5 + (0,10 + 0,20)/15 CE = 0,22 + 0,200 + 0,040 + 0,020 = <strong>0,48</strong></p>
+<p><strong>(b) Avaliação</strong></p>
+<div class='tabela'><table><thead><tr><th>Faixa de CE</th><th>Soldabilidade</th></tr></thead><tbody><tr><td>&lt; 0,40</td><td>Boa — geralmente sem pré-aquecimento</td></tr><tr><td>0,40 a 0,50</td><td>Moderada — pré-aquecimento recomendado</td></tr><tr><td>&gt; 0,50</td><td>Difícil — pré-aquecimento e controles rigorosos obrigatórios</td></tr></tbody></table></div>
+<p>Com <strong>CE = 0,48</strong> e espessura de 25 mm, o aço se enquadra na faixa de soldabilidade <strong>moderada, exigindo pré-aquecimento</strong>.</p>
+<p><strong>(c) Cuidados de procedimento propostos</strong></p>
+<ol><li><strong>Pré-aquecimento</strong> de 100 a 150 °C, verificado com termômetro de contato ou giz térmico, estendendo-se por no mínimo 75 mm de cada lado do bisel.</li><li><strong>Consumível de baixo hidrogênio</strong> (E7018 ou E8018 ressecado conforme o fabricante, mantido em estufa portátil a 70–100 °C) para limitar o hidrogênio difusível.</li><li><strong>Controle de temperatura de interpasse</strong> (máximo ~250 °C) para não prejudicar a tenacidade da ZTA.</li><li><strong>Tratamento térmico pós-soldagem (PWHT)</strong> — obrigatório neste caso, não pela espessura (25 mm &lt; 38 mm), mas pelo <strong>serviço com H₂S úmido</strong>, que exige limitar a dureza da ZTA a <strong>248 HV (22 HRC)</strong>, conforme NACE MR0175/ISO 15156.</li><li><strong>Ensaios não destrutivos</strong>: radiografia ou ultrassom da junta e, considerando a susceptibilidade a trinca a frio (retardada), a inspeção final deve ser feita <strong>48 h após</strong> a soldagem.</li><li><strong>Qualificação de EPS/RQPS</strong> conforme ASME IX, incluindo ensaio de dureza.</li></ol>
+<h3 id='d4-comentário-de-projeto'>Comentário de projeto</h3>
+<p>O ponto que separa a resposta boa da resposta completa é perceber que o <strong>serviço</strong> (H₂S úmido) impõe requisito mais severo que a <strong>espessura</strong>. Trinca a frio precisa dos quatro fatores simultâneos — hidrogênio, microestrutura frágil, tensão e temperatura baixa —, e o procedimento acima ataca cada um deles: consumível ressecado (hidrogênio), pré-aquecimento (microestrutura), PWHT (tensões residuais) e controle de interpasse (velocidade de resfriamento).</p></section>
+  </main>
+</div>
+<script>
+  const gabs = () => document.querySelectorAll("details.gab");
+  document.getElementById("btn-abrir").onclick = () => gabs().forEach(d => d.open = true);
+  document.getElementById("btn-fechar").onclick = () => gabs().forEach(d => d.open = false);
+</script>
+</body>
+</html>
