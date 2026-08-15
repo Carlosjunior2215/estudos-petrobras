@@ -33,6 +33,7 @@ DOCUMENTOS = [
     ("guia-conceitos.md", "Guia de conceitos", "Entenda o porque de cada assunto"),
     ("banco-questoes-engenharia-mecanica.md", "Questoes - Parte 1", "Blocos 1 a 11"),
     ("banco-questoes-parte-2.md", "Questoes - Parte 2", "Blocos 12 a 16"),
+    ("banco-questoes-provas-anteriores.md", "Provas anteriores", "Questoes oficiais da banca"),
     ("questoes-discursivas-resolvidas.md", "Discursivas", "12 problemas resolvidos"),
 ]
 

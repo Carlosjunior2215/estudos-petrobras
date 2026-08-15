@@ -1,5 +1,5 @@
 /* Cache offline do aplicativo de estudos. Gerado por gerar_app.py. */
-const CACHE = "estudos-petrobras-331af96f";
+const CACHE = "estudos-petrobras-a13648c2";
 const ARQUIVOS = ["./", "./index.html", "./manifest.json", "./icone-192.png", "./icone-512.png"];
 
 self.addEventListener("install", (ev) => {
